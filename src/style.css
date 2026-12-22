@@ -49,6 +49,10 @@ h1 { font-size: clamp(3.75rem, 9vw, 8rem); font-weight: 800; line-height: .92; l
 h2 { font-size: clamp(2rem, 3.8vw, 3.25rem); font-weight: 750; line-height: 1.05; letter-spacing: -.025em; text-wrap: balance; }
 h1 + p, h2 + p { margin-top: 1.5rem; }
 p { color: var(--slate); max-width: 29rem; }
+.name { display: flex; align-items: center; gap: clamp(.75rem, 2.5vw, 2rem); }
+.name h1 { width: min-content; }
+.name img { flex: none; width: clamp(7rem, 11vw, 10rem); height: auto; border-radius: 50%; }
+.name + p { margin-top: 1.5rem; }
 #top .lead { font-size: 1.4rem; line-height: 1.4; color: var(--ink); font-weight: 550; }
 #top .key { font-size: 1.125rem; }
 .start { margin-top: 1.5rem; }
@@ -88,6 +92,8 @@ h2 + .meta { margin-top: .75rem; }
 
 /* What the picture shows and what to do with it. */
 .key { margin-top: 1.25rem; font-size: 1rem; }
+.touch { display: none; }
+@media (hover: none) { .touch { display: inline; } .mouse { display: none; } }
 html:not(.webgl) .key { display: none; }
 .hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
@@ -133,28 +139,53 @@ html:not(.webgl) .key { display: none; }
 html:not(.webgl) #nodes { display: flex; flex-wrap: wrap; gap: .75rem; max-width: 31rem; margin-top: 1.5rem; }
 html:not(.webgl) #scene { display: none; }
 
+/* Phones: text at the bottom, the picture fitted into the space above it (see getBand). */
 @media (max-width: 800px) and (orientation: portrait) {
-  body { font-size: 1.0625rem; }
+  body { font-size: 1.0625rem; line-height: 1.45; }
+  #scene { transition: opacity .4s; }
+  .reading #scene { opacity: 0; }
   .copy, #top .copy { width: calc(100vw - 2 * var(--gutter)); }
-  header nav { gap: 1rem; font-size: 1rem; }
-  #nodes button { font-size: .875rem; padding: .45rem .7rem .35rem; }
-  #nodes button.item { font-size: .8125rem; }
-  .webgl #detail { max-height: 40svh; }
+  p { max-width: none; }
+  header { padding-block: .7rem 1.1rem; }
   header > a { font-size: 1.25rem; }
-  .key, #top .key { font-size: 1rem; }
-  #top .lead { font-size: 1.2rem; }
-  h1 + p, h2 + p { margin-top: 1rem; }
-  #question { margin-top: 1rem; }
-  #answer { height: 9.75rem; font-size: .9375rem; line-height: 1.4; }
-  .ask { gap: .5rem; margin-top: 1rem; }
-  .ask button { font-size: .875rem; padding: .55rem .75rem .45rem; }
-  .answer { margin-top: 1rem; }
+  header nav { gap: 1rem; font-size: 1rem; }
+  section { padding-block: 2.25rem; }
+  #contact { min-height: 0; padding-bottom: 5rem; }
+  h1 { font-size: clamp(3.5rem, 17vw, 5.5rem); }
+  .name { justify-content: space-between; }
+  .name img { width: 21vw; }
+  .name + p, h2 + p { margin-top: .75rem; }
+  #top .lead { font-size: 1.1875rem; line-height: 1.35; }
+  .key, #top .key { font-size: 1rem; margin-top: .75rem; }
+  .start { margin-top: 1rem; }
+
+  .ask { gap: .5rem; margin-top: .9rem; }
+  .ask button { font-size: .875rem; padding: .7rem .75rem .6rem; }
+  #question { margin-top: .9rem; }
+  .answer { margin-top: .9rem; min-height: 2.9em; font-size: 1rem; line-height: 1.4; }
+  #answer { height: auto; max-height: 15rem; font-size: 1rem; line-height: 1.4; }
+  /* Once there is an answer, it matters more than the introduction. */
+  #learning .copy:has(#answer:is(.given, .blocked, .unknown)) h2 + p { display: none; }
+  /* The examples then take one row that slides sideways. */
+  #learning .copy:has(#answer:is(.given, .blocked, .unknown)) .ask { flex-wrap: nowrap; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); overflow-x: auto; scrollbar-width: none; mask-image: linear-gradient(90deg, #000 85%, transparent); }
+  #learning .ask button { flex: none; }
+
+  .webgl #detail { max-height: 50svh; padding-right: 0; }
+  #detail h2 { font-size: 1.75rem; }
+  #detail h2 + p { font-size: 1rem; }
+  #detail ul { margin-top: 1rem; }
+  #back { margin-top: .5rem; }
+  #nodes button { font-size: .9375rem; padding: .45rem .75rem .35rem; }
+  #nodes button.item { font-size: .8125rem; padding: .3rem .55rem .2rem; }
+  #nodes.rows button.item { padding: 0 0 0 .6em; }
 }
 @media (max-width: 480px) { header nav a[href='#connections'] { display: none; } }
 /* Short screens, such as a phone on its side: smaller text so each step fits in view. */
 @media (max-height: 520px) {
   body { font-size: .9375rem; line-height: 1.4; }
   h1 { font-size: 3.25rem; }
+  .name h1 { width: auto; }
+  .name img { width: 4rem; }
   #question { margin-top: .6rem; }
   #question :is(input, button) { padding-block: .35rem .25rem; }
   #question + .ask { margin-top: .5rem; }
@@ -169,7 +200,7 @@ html:not(.webgl) #scene { display: none; }
   .ask button { font-size: .8125rem; padding: .4rem .65rem .3rem; border-width: 1.5px; }
   .answer { margin-top: .75rem; min-height: 2.8em; }
   .webgl #detail { max-height: calc(100svh - 10rem); }
-  h1 + p, h2 + p { margin-top: .75rem; }
+  .name + p, h2 + p { margin-top: .75rem; }
   .practice { margin-top: .75rem; gap: .5rem; }
   #nodes button { font-size: .8125rem; padding: .3rem .6rem .2rem; }
 }

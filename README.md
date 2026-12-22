@@ -15,4 +15,6 @@ Push to `main` in a public GitHub repository, then set Settings > Pages > Source
 
 ## Photos
 
+`public/negin.jpg` is the portrait beside the name: a square, shown as a circle.
+
 Add `sourdough.jpg` and `travel.jpg` to `public/`. Each appears in the graph under Interests once its file exists.

@@ -35,7 +35,10 @@
   <main id="main">
     <section class="stage" id="top">
       <div class="copy">
-        <h1>Negin Khalifat</h1>
+        <div class="name">
+          <h1>Negin Khalifat</h1>
+          <img src="./negin.jpg" alt="Portrait of Negin Khalifat" width="480" height="480">
+        </div>
         <p class="lead">I build AI products that are safe to rely on. I’m a machine learning scientist at Amii.</p>
         <p class="key">Get to know me by building a knowledge graph. These dots are scattered facts about me. In four steps, they become something you can ask questions.</p>
         <p class="start"><a class="action" href="#structure">Start building</a></p>
@@ -46,7 +49,7 @@
       <div class="copy">
         <h2>1. Sort the facts</h2>
         <p>Every knowledge graph starts with clean data. Each row here is one fact about me: a job, a degree, or something I built.</p>
-        <p class="key">Point at a row to see what it links to, or choose it to read more.</p>
+        <p class="key"><span class="mouse">Point at a row to see what it links to, or choose it to read more.</span><span class="touch">Tap a row to read more.</span></p>
       </div>
     </section>
 
@@ -55,7 +58,7 @@
         <div id="overview">
           <h2>2. Connect them</h2>
           <p>Tables keep facts apart. A knowledge graph joins them, so you can see which job led to which project.</p>
-          <p class="key">Choose a point to read about it, or drag to turn the graph.</p>
+          <p class="key"><span class="mouse">Choose a point to read about it, or drag to turn the graph.</span><span class="touch">Tap a point to read about it. Swipe sideways to turn the graph.</span></p>
         </div>
         <!-- Filled from graph.json: a section with everything in it, on one page. -->
         <article id="detail" tabindex="0" aria-label="Details" hidden></article>

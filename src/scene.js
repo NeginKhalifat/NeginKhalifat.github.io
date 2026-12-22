@@ -12,6 +12,8 @@ const stacked = matchMedia('(max-width: 800px) and (orientation: portrait)')
 // A request comes in from START and meets the boundary at HIT.
 const START = new Vector3(2.9, 1.5, 1.4), HIT = START.clone().setLength(BOUNDARY), AWAY = new Vector3(2.6, 2.9, 1.2)
 const CENTRE = new Vector3()
+// Half width and half height of each picture, used to fit it into the free space on a phone.
+const FIT = [[2.1, 1.7], [2.22, 1.85], [2.25, 2.1], [2.25, 1.65], [2.25, 2.2]], FIT_FOCUS = [1.35, 1.1]
 const COPIES = document.querySelectorAll('.copy').length
 
 // Fade whatever passes behind a text block. uCopy holds each block as centre.xy, half-size.xy.
@@ -147,9 +149,10 @@ function makeLines({ edges, ends }, pulse, shared) {
 
 /**
  * getStage(): the shape to form, 0..4. getCopyRects(): { rect, shown } per text block, to stay clear of.
+ * getBand(): { top, bottom } of the free space above the text on a phone. isHidden(): skip drawing.
  * onFrame(project, stage, hovered): after each render. onPick(id | null): a click on the canvas.
  */
-export function createScene(canvas, { getStage, getCopyRects, onFrame, onPick, reducedMotion }) {
+export function createScene(canvas, { getStage, getCopyRects, getBand, isHidden, onFrame, onPick, reducedMotion }) {
   const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true })
   const scene = new Scene(), world = new Group()
   const camera = new PerspectiveCamera(40, 1, 0.1, 50)
@@ -195,10 +198,9 @@ export function createScene(canvas, { getStage, getCopyRects, onFrame, onPick, r
     renderer.setSize(w, h, false)
     camera.aspect = w / h
     // Move the subject off-centre to leave room for the copy.
-    if (narrow) camera.setViewOffset(w, h, 0, h * 0.21, w, h)
-    else camera.setViewOffset(w, h, -w * 0.21, 0, w, h)
+    if (!narrow) camera.setViewOffset(w, h, -w * 0.21, 0, w, h)
     camera.updateProjectionMatrix()
-    distance = narrow ? Math.max(13, 6.2 / camera.aspect) : Math.max(8, 13.5 / camera.aspect)
+    distance = Math.max(8, 13.5 / camera.aspect)
     mat.uniforms.uSize.value = h * renderer.getPixelRatio() * (narrow ? 0.034 : 0.031)
     // Resizing clears the canvas; redraw now so it does not flash.
     if (started) renderer.render(scene, camera)
@@ -273,6 +275,7 @@ export function createScene(canvas, { getStage, getCopyRects, onFrame, onPick, r
   }
 
   let focus = null, labelHover = null, stage = getStage(), last = performance.now(), time = 0
+  let bandY = null // on a phone: where the middle of the picture sits, in pixels from the top
   const look = new Vector3(), lookTo = new Vector3(), v = new Vector3()
   const project = (p) => {
     v.set(...p).applyMatrix4(world.matrixWorld).project(camera)
@@ -354,8 +357,18 @@ export function createScene(canvas, { getStage, getCopyRects, onFrame, onPick, r
     if (focus) lookTo.set(...NODES[focus].view).applyMatrix4(world.matrixWorld)
     else lookTo.set(0, 0, 0)
     look.lerp(lookTo, ease(3))
-    dist ||= distance
-    dist += ((focus ? distance * 0.5 : distance) - dist) * ease(3)
+    let wanted = focus ? distance * 0.5 : distance
+    if (stacked.matches) {
+      // Phones: fit the picture between the header and the text, so they never overlap.
+      const { top, bottom } = getBand(), [halfW, halfH] = focus ? FIT_FOCUS : FIT[target]
+      const scale = Math.min(w / (2 * halfW), Math.max(60, bottom - top) / (2 * halfH)) // pixels per unit
+      wanted = h / (2 * Math.tan((camera.fov * Math.PI) / 360) * scale)
+      const middle = (top + bottom) / 2
+      bandY = bandY === null ? middle : bandY + (middle - bandY) * ease(5)
+      camera.setViewOffset(w, h, 0, h / 2 - bandY, w, h)
+    }
+    dist ||= wanted
+    dist += (wanted - dist) * ease(stacked.matches ? 5 : 3)
     u.uDist.value = dist
     camera.position.set(look.x, look.y, look.z + dist)
     camera.lookAt(look)
@@ -376,7 +389,7 @@ export function createScene(canvas, { getStage, getCopyRects, onFrame, onPick, r
     canvas.style.cursor = drag.on ? 'grabbing' : hovered ? 'pointer' : 'grab'
 
     play(dt)
-    renderer.render(scene, camera)
+    if (!isHidden()) renderer.render(scene, camera)
     started = true
     onFrame(project, stage, hovered)
   })

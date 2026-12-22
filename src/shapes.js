@@ -28,6 +28,8 @@ export function chaos(n) {
 
 // The tables from graph.js. Labels are page text; dots draw the header bars, row lines and values.
 export function database(n) {
+  // On a phone the words need the whole row, so the dots only draw the headers and lines.
+  const wordsOnly = matchMedia('(max-width: 800px) and (orientation: portrait)').matches
   const ids = Object.keys(NODES), owners = new Float32Array(n), bars = []
   for (const t of TABLES) {
     const own = ids.indexOf(t.section), h = t.pitch
@@ -35,7 +37,7 @@ export function database(n) {
     bars.push(header, header, header, header, header, header)
     t.rows.forEach((id, r) => {
       const y = t.y - (r + 1) * h, row = ids.indexOf(id)
-      bars.push({ own: row, x: t.x + TABLE.text, w: range(0.35, 0.72), y, h: h * 0.3 })
+      if (!wordsOnly) bars.push({ own: row, x: t.x + TABLE.text, w: range(0.35, 0.72), y, h: h * 0.3 })
       bars.push({ own: row, x: t.x - 0.05, w: TABLE.width + 0.05, y: y - h / 2, h: 0.008 })
     })
   }

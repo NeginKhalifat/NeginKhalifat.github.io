@@ -23,7 +23,9 @@ function getStage() {
 // The story's text is pinned beside the scene, one step at a time. The last step unpins and
 // scrolls away with the page.
 const portrait = matchMedia('(max-width: 800px) and (orientation: portrait)')
-const HEADER = 90, MARGIN = 48
+const HEADER = 90, MARGIN = 48, PHONE_HEADER = 60, PHONE_MARGIN = 24
+const band = { top: PHONE_HEADER, bottom: 300 } // free space above the text on a phone
+let hiddenAt = Infinity
 const GRAPH = 2 // the step that shows the knowledge graph
 let active = 0
 function placeText() {
@@ -31,13 +33,20 @@ function placeText() {
   document.documentElement.classList.toggle('intro', active === 0) // the headline is the name, so the header does not repeat it
   stages.forEach((section, i) => {
     const copy = storyCopies[i], h = copy.offsetHeight
-    const y = Math.max(HEADER, portrait.matches ? innerHeight - h - MARGIN : (innerHeight - h) / 2)
+    const y = portrait.matches ? Math.max(PHONE_HEADER, innerHeight - h - PHONE_MARGIN) : Math.max(HEADER, (innerHeight - h) / 2)
+    if (i === active) band.bottom = y - (i === GRAPH ? 34 : 10) // the graph's lowest labels hang below it
     copy.style.transform = `translateY(${Math.round(y)}px)`
     copy.classList.toggle('active', i === active)
     if (i < stages.length - 1) return
     copy.classList.toggle('released', section.getBoundingClientRect().top <= 0)
-    section.style.minHeight = `max(100svh, ${Math.round(y + h + MARGIN)}px)`
+    section.style.minHeight = `max(100svh, ${Math.round(y + h + (portrait.matches ? PHONE_MARGIN : MARGIN))}px)`
   })
+  // On a phone, the rest of the page is for reading: the picture steps aside once the story ends.
+  const reading = portrait.matches && stages.at(-1).getBoundingClientRect().bottom < innerHeight * 0.8
+  if (reading !== document.documentElement.classList.contains('reading')) {
+    document.documentElement.classList.toggle('reading', reading)
+    hiddenAt = reading ? performance.now() + 500 : Infinity
+  }
 }
 
 // One labelled button per point in the graph, in reading order: each section, then its items.
@@ -97,6 +106,12 @@ function showDetail(node) {
     list.append(...items)
     detail.replaceChildren(element('h2', { textContent: top.title || top.label }), ...textOf(top), ...(items.length ? [list] : []))
     detail.scrollTop = 0
+    // On a phone, scrolling the list lights up the point being read, with its name.
+    detail.onscroll = () => {
+      if (!portrait.matches || !scene) return
+      const reading = detail.scrollTop > 20 && items.findLast((li) => li.offsetTop <= detail.scrollTop + detail.clientHeight * 0.4)
+      scene.hover(reading ? reading.dataset.item : null)
+    }
   }
   for (const li of detail.querySelectorAll('[data-item]')) {
     const current = li.dataset.item === node.id
@@ -111,6 +126,7 @@ function showDetail(node) {
 function select(id) {
   selected = id
   scene?.focus(id)
+  scene?.hover(null)
   const node = id && NODES[id]
   $('#overview').hidden = !!id
   $('#detail').hidden = $('#back').hidden = !id
@@ -170,8 +186,9 @@ async function askGraph(question) {
 $('#question').onsubmit = (e) => {
   e.preventDefault()
   const question = $('#q').value.trim()
-  if (question) askGraph(question)
-  else $('#q').focus()
+  if (!question) return $('#q').focus()
+  if (matchMedia('(hover: none)').matches) $('#q').blur() // close the phone keyboard so the answer shows
+  askGraph(question)
 }
 for (const b of examples) b.onclick = () => { $('#q').value = b.textContent; askGraph(b.textContent) }
 
@@ -234,9 +251,10 @@ function placeRows(project, hovered) {
     const [cx, cy] = node.at[1], over = node.level === 1 ? 0.07 : 0
     const [x, y] = project([cx - over, cy, 0]), [right] = project([cx + TABLE.width + over, cy, 0])
     const [, next] = project([cx, cy - t.pitch, 0]), row = next - y
-    b.style.fontSize = `${Math.min(16, row * 0.52, (right - x) * 0.066)}px`
+    const phone = portrait.matches
+    b.style.fontSize = `${Math.min(16, row * 0.52, (right - x) * (phone ? 0.088 : 0.066))}px`
     b.style.height = `${row}px`
-    b.style.width = `${(right - x) * (node.level === 1 ? 1 : TABLE.text / TABLE.width)}px`
+    b.style.width = `${(right - x) * (node.level === 1 || phone ? 1 : TABLE.text / TABLE.width)}px`
     b.classList.toggle('hot', hovered === id)
     li.style.visibility = 'visible'
     put(li, x, y - row / 2)
@@ -261,7 +279,7 @@ function onFrame(project, stage, hovered) {
   const open = selected && NODES[selected].section
   const wanted = buttons.filter(({ node, li }) => {
     const show = step === 0 ? node.level === 2 : step === 1 ? inTable.has(node.id)
-      : step === GRAPH && (node.id === hovered || node.id === selected || (open ? node.section === open : node.level < 2))
+      : step === GRAPH && (node.id === hovered || node.id === selected || (open ? node.section === open && !(portrait.matches && node.level === 2) : node.level < 2))
     if (!show) li.style.visibility = 'hidden'
     return show
   })
@@ -275,10 +293,12 @@ function onFrame(project, stage, hovered) {
     const half = b.offsetWidth / 2 + 4, tall = b.offsetHeight
     const cx = Math.min(document.documentElement.clientWidth - half, Math.max(half, x))
     let top = step === 0 ? y - tall / 2 : y + (node.level === 2 ? 14 : 22)
+    // In the tight space of a phone, labels of points above their section go on top of them.
+    if (step && portrait.matches && node.level === 2 && y < project(NODES[node.section].pos)[1]) top = y - tall - 12
     const hit = (r) => cx + half > r.left && cx - half < r.right && top + tall > r.top && top < r.bottom
     for (let tries = 0, r; tries < 6 && (r = placed.find(hit)); tries++) top = r.bottom + 3
     // Like the scene, labels give way to the text and the header, and go when their point is off screen.
-    const hide = blocks.some(hit) || (!step && placed.some(hit)) || top < 64 || Math.abs(cx - x) > half * 0.5
+    const hide = blocks.some(hit) || (!step && placed.some(hit)) || top < (portrait.matches ? 50 : 64) || Math.abs(cx - x) > half * 0.5
     li.style.visibility = hide ? 'hidden' : 'visible'
     if (hide) continue
     placed.push({ left: cx - half, right: cx + half, top, bottom: top + tall })
@@ -291,6 +311,8 @@ function onFrame(project, stage, hovered) {
 try {
   scene = createScene($('#scene'), {
     getStage, onFrame, reducedMotion,
+    getBand: () => band,
+    isHidden: () => performance.now() > hiddenAt,
     getCopyRects: () => copies.map((el) => ({ rect: el.getBoundingClientRect(), shown: isShown(el) })),
     onPick: (id) => { if (active !== GRAPH) id && openInGraph(id); else if (id || selected) select(id) },
   })
