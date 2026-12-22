@@ -1,5 +1,5 @@
 import { createScene } from './scene.js'
-import { NODES, TABLE, TABLES } from './graph.js'
+import { EDGES, NODES, TABLE, TABLES } from './graph.js'
 import { answer } from './ask.js'
 import { BOUNDARY } from './shapes.js'
 
@@ -26,6 +26,7 @@ const portrait = matchMedia('(max-width: 800px) and (orientation: portrait)')
 const MARGIN = 48, PHONE_HEADER = 60, PHONE_MARGIN = 24, BAR = 64
 const short = matchMedia('(max-height: 520px)'), HEADER = short.matches ? 90 : 104
 const steps = [...document.querySelectorAll('#steps li a')], menuLinks = [...document.querySelectorAll('#links a')]
+const sections = [...document.querySelectorAll('main > section')]
 const band = { top: PHONE_HEADER, bottom: 300 } // free space above the text on a phone
 let hiddenAt = Infinity
 const GRAPH = 2 // the step that shows the knowledge graph
@@ -66,7 +67,9 @@ function showPlace() {
   const past = stages.at(-1).getBoundingClientRect().top < -60
   // The last section may be too short to reach the top, so the end of the page counts as being there.
   const atEnd = scrollY + innerHeight > document.documentElement.scrollHeight - 4
-  const here = atEnd ? menuLinks.at(-1) : menuLinks.findLast((a) => $(a.hash).getBoundingClientRect().top < innerHeight * 0.4)
+  // Sections that are not in the menu leave it unmarked.
+  const section = sections.findLast((el) => el.getBoundingClientRect().top < innerHeight * 0.4)
+  const here = atEnd ? menuLinks.at(-1) : menuLinks.find((a) => a.hash === `#${section?.id}`)
   // Steps hold the scroll one at a time; the rest of the page scrolls freely.
   document.documentElement.classList.toggle('story', performance.now() > freeUntil && stages.at(-1).getBoundingClientRect().top > -innerHeight * 0.5)
   const now = `${active} ${past} ${here?.hash}`
@@ -76,7 +79,7 @@ function showPlace() {
   steps.forEach((a, i) => { if (i + 1 === active) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current') })
   const following = steps[active] // steps[0] is step 1, so this is the one after the current step
   $('#next').href = following ? following.hash : '#practice'
-  $('#next').setAttribute('aria-label', following ? `Next step: ${following.textContent}` : 'Next: how I make AI reliable')
+  $('#next').setAttribute('aria-label', following ? `Next step: ${following.textContent}` : 'Next: what makes an AI system reliable')
   for (const a of menuLinks) { if (a === here) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current') }
 }
 steps[1].onclick = () => select(null) // back to the whole graph if a section is open
@@ -334,6 +337,36 @@ for (const group of document.querySelectorAll('#safety .ask')) {
   }
 }
 
+// Research: the same small database, asked about with one SQL feature at a time. The text is in index.html.
+const features = [...document.querySelectorAll('.sql .ask button')]
+for (const b of features) b.onclick = () => {
+  features.forEach((other) => other.setAttribute('aria-pressed', other === b))
+  $('#example p').textContent = b.dataset.question
+  $('#example code').textContent = b.dataset.sql
+}
+
+// Without WebGL, a still drawing of the graph stands in for the 3D one. The buttons below it open the facts.
+function drawStill() {
+  const svg = (tag, props) => {
+    const el = document.createElementNS('http://www.w3.org/2000/svg', tag)
+    for (const k in props) el.setAttribute(k, props[k])
+    return el
+  }
+  const still = svg('svg', { viewBox: '-2.6 -2.3 5.2 4.6', class: 'still', 'aria-hidden': 'true' })
+  for (const [a, b] of EDGES) {
+    const [p, q] = [NODES[a].pos, NODES[b].pos]
+    still.append(svg('line', { x1: p[0], y1: -p[1], x2: q[0], y2: -q[1] }))
+  }
+  for (const { pos, level, color, label } of Object.values(NODES)) {
+    still.append(svg('circle', { cx: pos[0], cy: -pos[1], r: [0.2, 0.15, 0.06][level], fill: color }))
+    if (level === 2) continue
+    const text = svg('text', { x: pos[0], y: -pos[1] + 0.36 })
+    text.textContent = label
+    still.append(text)
+  }
+  $('#nodes').before(still)
+}
+
 // Names for the parts of the last two pictures: [step, text, position, below the point?].
 const tags = [
   [3, 'Question in', [-2, -1.25, 0], true], [3, 'Answer out', [2, -1.05, 0], true],
@@ -445,5 +478,6 @@ try {
   placeText()
 } catch (err) {
   console.warn('3D scene unavailable, showing the text version.', err)
+  drawStill()
 }
 select(null)

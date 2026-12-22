@@ -3,7 +3,7 @@
     "id": "me",
     "label": "Me",
     "title": "About me",
-    "text": "I’m a machine learning scientist in Edmonton, specializing in agentic systems and natural language processing. I build search tools for everything from SQL tables to financial reports."
+    "text": "I’m a machine learning scientist in Edmonton. I build AI systems, investigate how they fail, and use that understanding to improve them."
   },
   "sections": [
     {
@@ -50,12 +50,12 @@
       "text": "AI systems I designed and built for real work, from patient appointments to industrial equipment.",
       "link": { "text": "See selected work", "href": "#work" },
       "items": [
-        { "id": "research-radar", "label": "Research Radar", "title": "Research Radar", "text": "I built and deployed a team of AI agents that keeps up with the field for you. They search GitHub and research papers in parallel, then deliver a personalized briefing every day.", "keywords": ["Multi-agent systems", "Agent orchestration", "Parallel search", "TypeScript", "Google Cloud Run", "Regression testing"] },
-        { "id": "agent-evaluation", "label": "Agent evaluation", "title": "Agent evaluation framework", "text": "A wrong answer doesn’t tell you what went wrong. I designed a framework that does: it shows whether an agent found the wrong information or misused the right information. I tested five ways for agents to search.", "keywords": ["Agent evaluation", "Agentic search", "RAG", "Embedding search", "Graph search", "SQL", "Recall@10", "Synthetic data"] },
-        { "id": "code-review-agent", "label": "Code review agent", "title": "Code review agent", "text": "A small change can break code several files away. I built an agent that traces those dependencies across files and shows reviewers what a change could affect.", "keywords": ["AI agents", "Terminal tool use", "Embedding search", "Graph analysis", "Dependency tracing"] },
-        { "id": "database-chatbots", "label": "Database chatbots", "title": "Enterprise chatbots", "text": "I deployed chatbots that let people question a database in plain language, with no SQL. I didn’t take their accuracy on trust: I measured it on two public benchmarks, BIRD and Spider.", "keywords": ["Text-to-SQL", "RAG", "Conversational AI", "LLM evaluation", "BIRD", "Spider"] },
-        { "id": "clinical-notes", "label": "Clinical notes", "title": "Clinical documentation", "text": "I built a pipeline that goes from a spoken appointment to structured treatment notes. It transcribes the conversation, then summarizes it.", "keywords": ["Generative AI", "Speech transcription", "Summarization", "Structured notes", "Healthcare"] },
-        { "id": "controller-code", "label": "Controller code", "title": "Controller code in plain English", "text": "Industrial equipment runs on specialized controller code. I built a pipeline that explains it in plain English to the technicians who maintain the machines.", "keywords": ["Code translation", "PLC code", "Plain-language explanations", "Industrial equipment"] }
+        { "id": "research-radar", "label": "Research Radar", "title": "Research Radar", "text": "I built and deployed a multi-agent system that searches sources such as GitHub and research papers in parallel, then delivers personalized research briefings based on individual interests.", "keywords": ["Multi-agent systems", "Agent orchestration", "Parallel search", "TypeScript", "Google Cloud Run", "Regression testing"] },
+        { "id": "agent-evaluation", "label": "Agent evaluation", "title": "Agent evaluation framework", "text": "A wrong answer rarely explains what happened. I designed a framework that distinguishes retrieval failures from reasoning failures, and compared five approaches to information retrieval.", "keywords": ["Agent evaluation", "Agentic search", "RAG", "Embedding search", "Graph search", "SQL", "Recall@10", "Synthetic data"] },
+        { "id": "code-review-agent", "label": "Code review agent", "title": "Code review agent", "text": "A small modification can introduce unexpected behaviour several files away. I built an agent that traces dependencies across files and identifies what a proposed change may affect.", "keywords": ["AI agents", "Terminal tool use", "Embedding search", "Graph analysis", "Dependency tracing"] },
+        { "id": "database-chatbots", "label": "Database chatbots", "title": "Conversational data analytics", "text": "I developed and deployed natural-language interfaces for querying enterprise databases, and evaluated text-to-SQL performance using two public benchmarks, BIRD and Spider.", "keywords": ["Text-to-SQL", "RAG", "Conversational AI", "Chatbots", "LLM evaluation", "BIRD", "Spider"] },
+        { "id": "clinical-notes", "label": "Clinical notes", "title": "Clinical documentation", "text": "I developed a speech-to-text and summarization pipeline that transforms clinical conversations into structured treatment notes.", "keywords": ["Generative AI", "Speech transcription", "Summarization", "Structured notes", "Healthcare"] },
+        { "id": "controller-code", "label": "Controller code", "title": "Industrial code interpretation", "text": "I built a system that translates specialized programmable logic controller code into accessible explanations for equipment technicians.", "keywords": ["Code translation", "PLC code", "Plain-language explanations", "Industrial equipment"] }
       ]
     },
     {
@@ -96,6 +96,14 @@
         { "id": "cooking", "label": "Cooking", "title": "Cooking" }
       ]
     }
+  ],
+  "answers": [
+    {"question": "What have you built?", "text": "My three main projects are an agent evaluation framework, Research Radar, which briefs you on new AI research, and a code review agent. I’ve also built tools for databases, clinical notes and industrial code.", "sources": ["agent-evaluation", "research-radar", "code-review-agent"]},
+    {"question": "How do you evaluate AI agents?", "text": "I look at each component, not just the final answer. If the agent never retrieved the right evidence, that’s a retrieval failure. If it had the evidence and misused it, that’s a reasoning failure. Then I compare approaches in controlled experiments.", "sources": ["agent-evaluation"]},
+    {"question": "What was your research about?", "text": "For my master’s, I built SynthSQL, which generates text-to-SQL benchmarks with controllable difficulty. Before that, I worked on document analysis and on detecting source code plagiarism.", "sources": ["synthsql", "nlp-workbench", "code-analysis"]},
+    {"question": "What industries have you worked with?", "text": "My projects have covered healthcare, industrial equipment and enterprise data. In university research, I also worked on a tool for financial analysts.", "sources": ["clinical-notes", "controller-code", "nlp-workbench"]},
+    {"question": "What are you currently exploring?", "text": "How the way knowledge is represented influences an agent’s reasoning, and whether we can find the source of an agent’s failure automatically. There are more questions further down this page.", "sources": ["agent-evaluation"]},
+    {"question": "What do you do outside of work?", "text": "I’m usually experimenting with a new recipe, baking sourdough, or learning a chess opening. I also like to travel.", "sources": ["cooking", "sourdough", "chess"]}
   ],
   "links": [
     ["ml-scientist", "research-radar"],

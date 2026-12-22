@@ -4,6 +4,7 @@
   --fog: #e3eaed;
   --ink: #13294b;
   --slate: #445672;
+  --accent: #1d55c4; /* everything you can click; green and yellow belong to the guardrails step */
   --safe: #007a4d;
   --caution: #e8a200;
   --tone: var(--ink); /* the color of the section something belongs to, from graph.json */
@@ -13,7 +14,7 @@
 html { scroll-behavior: smooth; background: var(--fog); }
 body { font: 400 1.125rem/1.55 'Overpass Variable', sans-serif; color: var(--ink); overflow-x: hidden; }
 a { color: inherit; }
-:focus-visible { outline: 3px solid var(--safe); outline-offset: 4px; border-radius: 2px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
 .skip { position: fixed; top: -4rem; left: var(--gutter); z-index: 5; background: var(--ink); color: #fff; padding: .5rem 1rem; }
 .skip:focus { top: 1rem; }
 
@@ -27,7 +28,7 @@ header > a { font-size: 1.5rem; font-weight: 800; letter-spacing: -.02em; }
 .webgl.intro header > a { visibility: hidden; }
 header nav { display: flex; gap: 1.5rem; }
 header nav a { font-weight: 500; }
-header nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--safe); text-underline-offset: .35em; text-decoration-thickness: 3px; }
+header nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: .35em; text-decoration-thickness: 3px; }
 #menu { display: none; font: inherit; font-weight: 650; color: #fff; background: var(--ink); border: 0; border-radius: 99px; padding: .55rem 1.1rem .45rem; cursor: pointer; pointer-events: auto; }
 header a:hover { text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 2px; }
 
@@ -50,9 +51,9 @@ section { scroll-margin-top: 4rem; }
 #steps[hidden], html:not(.webgl) #steps { display: none; }
 #steps ol { display: flex; gap: .25rem; list-style: none; padding: 0; }
 #steps li a { display: block; font-size: 1rem; font-weight: 600; line-height: 1.2; color: var(--slate); text-decoration: none; padding: .65rem .7rem .5rem; border-bottom: 3px solid transparent; white-space: nowrap; }
-#steps li a:hover { color: var(--safe); }
-#steps li a[aria-current] { color: var(--ink); font-weight: 750; border-color: var(--safe); }
-@media (hover: none) { #next:hover { background: var(--ink); } } /* no green left behind after a tap */
+#steps li a:hover { color: var(--accent); }
+#steps li a[aria-current] { color: var(--ink); font-weight: 750; border-color: var(--accent); }
+@media (hover: none) { #next:hover { background: var(--accent); } } /* no green left behind after a tap */
 #next { line-height: 1.2; padding: .75rem 1.4rem .65rem; }
 .webgl .stage .copy { position: fixed; top: 0; left: var(--gutter); opacity: 0; transition: opacity .18s; }
 .webgl .stage .copy.active { opacity: 1; transition: opacity .3s .16s; }
@@ -66,40 +67,70 @@ h1 + p, h2 + p { margin-top: 1.5rem; }
 p { color: var(--slate); max-width: 29rem; }
 .name { display: flex; align-items: center; gap: clamp(.75rem, 2.5vw, 2rem); }
 .name h1 { width: min-content; }
-.name img { flex: none; width: clamp(7rem, 11vw, 10rem); height: auto; border-radius: 50%; }
+.name img { flex: none; width: clamp(8rem, 13vw, 12.5rem); height: auto; border-radius: 50%; }
 .name + p { margin-top: 1.5rem; }
 #top .lead { font-size: 1.4rem; line-height: 1.4; color: var(--ink); font-weight: 550; }
 #top .key { font-size: 1.125rem; }
 .start { margin-top: 1.5rem; }
+.lead a { text-decoration-color: var(--accent); text-underline-offset: .2em; }
+.place { margin-top: 1rem; font-size: 1rem; }
+.more { margin-top: .9rem; }
+.big { color: var(--ink); font-size: 1.25rem; font-weight: 650; line-height: 1.35; }
+p + p { margin-top: .9rem; }
 
 .practice { list-style: none; padding: 0; margin-top: 2rem; display: grid; gap: 1rem; color: var(--slate); }
-.practice strong { display: block; color: var(--safe); font-weight: 700; }
-.action { display: inline-block; background: var(--ink); color: #fff; font-weight: 650; text-decoration: none; padding: .8rem 1.3rem .7rem; border-radius: 99px; }
-.actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.practice strong { display: block; color: var(--ink); font-size: 1.25rem; line-height: 1.3; margin-bottom: .2rem; font-weight: 700; }
+.action { display: inline-block; background: var(--accent); color: #fff; font-weight: 650; text-decoration: none; padding: .8rem 1.3rem .7rem; border-radius: 99px; }
+.actions { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: .75rem; }
 .action.quiet { background: var(--fog); color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
-.action:hover, .action.quiet:hover { color: #fff; box-shadow: none; background: var(--safe); }
+.action:hover, .action.quiet:hover { color: #fff; box-shadow: none; background: var(--ink); }
 
 h3 { font-size: 1.375rem; font-weight: 700; margin-top: 3rem; }
 dl { margin-top: 2rem; color: var(--slate); }
 h3 + dl { margin-top: 1rem; }
 dt { color: var(--tone); font-weight: 700; line-height: 1.3; }
 dd { margin-bottom: 1.25rem; }
-/* One line per project; opening it shows the rest. */
-.projects { --tone: var(--projects); list-style: none; padding: 0; margin-top: 1.25rem; border-top: 1px solid rgb(19 41 75 / .18); }
-.projects details { border-bottom: 1px solid rgb(19 41 75 / .18); }
-.projects summary { position: relative; list-style: none; cursor: pointer; padding: .8rem 2.25rem .65rem 0; line-height: 1.35; color: var(--slate); }
-.projects summary::-webkit-details-marker { display: none; }
-.projects summary::after { content: ''; position: absolute; right: .5rem; top: 1.25rem; width: .55rem; height: .55rem; border: solid var(--tone); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
-.projects [open] summary::after { top: 1.5rem; transform: rotate(225deg); }
-#experience .projects { --tone: var(--work); }
-.projects h3 { margin-top: 1.5rem; }
-.projects strong { display: block; color: var(--tone); font-weight: 700; }
-@media (hover: hover) { .projects summary:hover strong { text-decoration: underline; text-underline-offset: .2em; } }
-.projects details > p { padding-bottom: .25rem; }
-.projects .keywords { padding-bottom: 1.1rem; }
-#experience dl { --tone: var(--work); }
-#experience h3 + dl { --tone: var(--education); }
-.dated dd { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 1rem; }
+/* Flagship projects: text, a diagram, then methods. */
+#work { --tone: var(--projects); }
+#research { --tone: var(--research); }
+.project { margin-top: 2.5rem; padding-bottom: 2.5rem; border-bottom: 1px solid rgb(19 41 75 / .18); }
+.project h3 { margin: 0; font-size: 1.625rem; line-height: 1.2; color: var(--tone); }
+h3 + .big { margin-top: .35rem; }
+h3.other { margin-top: 2.5rem; }
+.diagram { display: block; width: 100%; height: auto; margin: 1.5rem 0 1.25rem; font-size: 12px; font-weight: 600; }
+.diagram text { fill: var(--ink); text-anchor: middle; }
+.diagram .b { font-weight: 750; }
+.diagram rect { fill: var(--fog); stroke: var(--ink); stroke-width: 1.5; }
+.diagram .hi { fill: var(--ink); }
+.diagram .hi + text { fill: #fff; }
+.diagram .soft { fill: color-mix(in srgb, var(--tone) 13%, var(--fog)); stroke: var(--tone); }
+.diagram .off { stroke: var(--slate); stroke-dasharray: 3 3; }
+.diagram .off + text { fill: var(--slate); }
+.diagram .line { fill: none; stroke: var(--slate); stroke-width: 1.5; }
+.diagram .dash { stroke-dasharray: 3 3; }
+.diagram .head { fill: var(--slate); }
+
+.questions { list-style: none; padding: 0; margin-block: 1.75rem; color: var(--ink); font-weight: 600; line-height: 1.4; }
+.questions li { padding: .8rem 0 .7rem; border-top: 1px solid rgb(19 41 75 / .18); }
+.questions li:last-child { border-bottom: 1px solid rgb(19 41 75 / .18); }
+.sql .ask { margin-top: 1rem; }
+#example { margin-top: 1rem; min-height: 13rem; }
+#example pre { margin-top: .6rem; padding: 1rem 1.1rem; overflow-x: auto; border-radius: 8px; background: var(--ink); color: #fff; font: 500 .9375rem/1.5 ui-monospace, Menlo, Consolas, monospace; }
+#example + .note { margin-top: 1rem; font-size: .9375rem; }
+.dated p { margin-top: .5rem; }
+.dated + h3 { margin-top: 2rem; }
+
+.still { display: block; width: 100%; max-width: 31rem; margin-top: 1.5rem; }
+.still line { stroke: var(--slate); stroke-width: .012; opacity: .5; }
+.still text { font-size: .19px; font-weight: 700; text-anchor: middle; fill: var(--ink); stroke: var(--fog); stroke-width: .06; paint-order: stroke; }
+
+/* After the story, blocks ease in as they are scrolled to. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    main > section:not(.stage) .copy > * { animation: rise linear both; animation-timeline: view(); animation-range: entry 0 entry 7rem; }
+  }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(1.25rem); } }
 
 /* A section's page scrolls inside itself when it is taller than the screen; the fade says there is more. */
 #detail { position: relative; }
@@ -115,10 +146,10 @@ dd { margin-bottom: 1.25rem; }
 
 #back { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin-top: 1.25rem; }
 #back button { font: inherit; font-size: 1rem; font-weight: 650; line-height: 1.2; color: var(--ink); background: var(--fog); border: 2px solid var(--ink); border-radius: 99px; padding: .6rem 1.1rem .5rem; cursor: pointer; }
-#back button:hover { background: var(--safe); border-color: var(--safe); color: #fff; }
+#back button:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
 .keywords { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .5rem; }
 .keywords span { font-size: .8125rem; font-weight: 600; line-height: 1.2; color: var(--ink); background: color-mix(in srgb, var(--tone) 13%, transparent); border-radius: 4px; padding: .25rem .5rem .15rem; }
-.meta { color: var(--safe); font-weight: 650; }
+.meta { color: var(--tone); font-weight: 650; }
 h2 + .meta { margin-top: .75rem; }
 .meta + p { margin-top: .75rem; }
 
@@ -133,19 +164,24 @@ html:not(.webgl) .key { display: none; }
 #question input { flex: 1; min-width: 0; font: inherit; font-size: 1.0625rem; color: var(--ink); background: #fff; border: 2px solid var(--ink); border-radius: 99px; padding: .6rem 1.1rem .5rem; pointer-events: auto; }
 #question input::placeholder { color: var(--slate); opacity: 1; }
 #question button { font: inherit; font-weight: 650; color: #fff; background: var(--ink); border: 0; border-radius: 99px; padding: .6rem 1.4rem .5rem; cursor: pointer; }
-#question button:hover { background: var(--safe); }
-#question + .ask { margin-top: .75rem; }
+#question button:hover { background: var(--accent); }
 
 .ask { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.5rem; }
 .ask button { font: inherit; font-size: 1rem; font-weight: 650; line-height: 1.2; text-align: left; color: var(--ink); background: var(--fog); border: 2px solid var(--ink); border-radius: 99px; padding: .6rem 1rem .5rem; cursor: pointer; }
-.ask button:hover { background: var(--safe); border-color: var(--safe); color: #fff; }
+.ask button:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
 .ask button[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: #fff; }
+/* These two steps carry the most text, and each has to fit one screen. */
+:is(#learning, #safety) h2 { font-size: clamp(2rem, 3.1vw, 2.75rem); }
+:is(#learning, #safety) h2 + p { margin-top: 1rem; font-size: 1.0625rem; line-height: 1.45; }
+:is(#learning, #safety) .ask { gap: .45rem; }
+:is(#learning, #safety) .ask button { font-size: .9375rem; padding: .45rem .85rem .35rem; }
+#question + .ask, #safety .ask { margin-top: .9rem; }
 /* Room for two lines, so the text above does not jump when the answer arrives. */
 .answer { margin-top: 1.25rem; min-height: 3.1em; }
 .answer:is(.given, .blocked, .unknown) { color: var(--ink); font-weight: 600; border-left: 4px solid var(--safe); padding-left: .9rem; }
 .answer:is(.blocked, .unknown) { border-color: var(--caution); }
 /* A fixed height keeps the question box still while answers of different lengths come and go. */
-#answer { height: 11rem; overflow-y: auto; color: var(--slate); font-size: 1rem; line-height: 1.45; scrollbar-width: thin; }
+#answer { height: 8.75rem; overflow-y: auto; color: var(--slate); font-size: 1rem; line-height: 1.45; scrollbar-width: thin; }
 #answer:is(.given, .blocked, .unknown) p { color: var(--ink); }
 #answer strong { display: block; font-weight: 750; }
 #answer:is(.given, .blocked, .unknown) { font-weight: 450; }
@@ -189,11 +225,13 @@ html:not(.webgl) #scene { display: none; }
   #contact { min-height: 0; padding-bottom: 5rem; }
   h1 { font-size: clamp(3.5rem, 17vw, 5.5rem); }
   .name { justify-content: space-between; }
-  .name img { width: 21vw; }
+  .name img { width: 25vw; }
   .name + p, h2 + p { margin-top: .75rem; }
   #top .lead { font-size: 1.1875rem; line-height: 1.35; }
   .key, #top .key { font-size: 1rem; margin-top: .75rem; }
   .start { margin-top: 1rem; }
+  .start.actions { gap: .5rem; }
+  .start .action { font-size: 1rem; padding: .75rem 1rem .65rem; }
 
   .ask { gap: .5rem; margin-top: .9rem; }
   .ask button { font-size: .875rem; padding: .7rem .75rem .6rem; }
@@ -203,8 +241,9 @@ html:not(.webgl) #scene { display: none; }
   /* Once there is an answer, it matters more than the introduction. */
   #learning .copy:has(#answer:is(.given, .blocked, .unknown)) h2 + p { display: none; }
   /* The examples take one row that slides sideways, which leaves room for the picture. */
-  #learning .ask { flex-wrap: nowrap; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); overflow-x: auto; scrollbar-width: none; mask-image: linear-gradient(90deg, #000 85%, transparent); }
-  #learning .ask button { flex: none; }
+  #learning .ask, #safety .ask { flex-wrap: nowrap; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); overflow-x: auto; scrollbar-width: none; mask-image: linear-gradient(90deg, #000 85%, transparent); }
+  :is(#learning, #safety) .ask button { flex: none; font-size: .875rem; padding: .7rem .75rem .6rem; }
+  :is(#learning, #safety) h2 + p { margin-top: .75rem; font-size: 1rem; }
 
   #steps { inset: auto 0 0; justify-content: space-between; gap: .5rem; padding: .5rem var(--gutter) calc(.5rem + env(safe-area-inset-bottom)); background: var(--fog); border-top: 1px solid rgb(19 41 75 / .18); }
   #steps ol { gap: 0; margin-left: -.5rem; }
@@ -232,6 +271,13 @@ html:not(.webgl) #scene { display: none; }
   header nav.open a { color: #fff; font-size: 1.125rem; padding: .7rem 1.4rem .6rem; }
   header nav a[aria-current] { text-decoration-color: #fff; }
 }
+/* Small laptops: tighten the fullest steps so nothing meets the step bar. */
+@media (max-height: 740px) and (min-height: 521px) and (min-width: 801px) {
+  h1 { font-size: clamp(3.75rem, 7vw, 5.5rem); }
+  #top .lead { font-size: 1.25rem; }
+  #learning .ask { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; mask-image: linear-gradient(90deg, #000 85%, transparent); }
+  #learning .ask button { flex: none; }
+}
 /* Short screens, such as a phone on its side: smaller text so each step fits in view. */
 @media (max-height: 520px) {
   body { font-size: .9375rem; line-height: 1.4; }
@@ -251,6 +297,12 @@ html:not(.webgl) #scene { display: none; }
   .ask { gap: .4rem; margin-top: .75rem; }
   .ask button { font-size: .8125rem; padding: .4rem .65rem .3rem; border-width: 1.5px; }
   .answer { margin-top: .75rem; min-height: 2.8em; }
+  .more, .place, #learning h2 + p { display: none; }
+  :is(#learning, #safety) .ask { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; mask-image: linear-gradient(90deg, #000 85%, transparent); }
+  :is(#learning, #safety) .ask button { flex: none; font-size: .8125rem; padding: .4rem .65rem .3rem; }
+  :is(#learning, #safety) h2 { font-size: 1.6rem; }
+  #safety h2 + p { font-size: .9375rem; margin-top: .6rem; }
+  .big { font-size: 1rem; }
   .webgl #detail { max-height: calc(100svh - 10rem); }
   #learning .copy:has(#answer:is(.given, .blocked, .unknown)) h2 + p { display: none; }
   /* No room for the whole bar: keep Next, at the right. */

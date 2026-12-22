@@ -1,5 +1,6 @@
 // Answers questions about me using only graph.json. It matches words, so it runs in the page,
 // sends nothing anywhere, and can only say what the graph says.
+import data from '../graph.json'
 import { NODES } from './graph.js'
 
 const STOP = new Set(('a an the is are was were be been do does did have has had can could would will i you your yours me my we it its this that '
@@ -18,10 +19,12 @@ const HINTS = {
   teaching: 'teach teaching taught mentor course lab',
   skills: 'skill tool technology tech stack',
   software: 'language framework programming',
-  'agent-evaluation': 'safe safety reliable reliability trust trustworthy',
+  'agent-evaluation': 'safe safety reliable reliability trust trustworthy evaluate evaluating evaluation fail failure',
   me: 'based live located location city',
   interests: 'interest hobby hobbies fun free spare weekend enjoy outside',
 }
+// Written answers to the suggested questions.
+const WRITTEN = new Map((data.answers || []).map((a) => [words(a.question).join(' '), a]))
 const hintFor = {}
 for (const id in HINTS) if (NODES[id]) for (const w of HINTS[id].split(' ')) hintFor[stem(w)] = id
 
@@ -35,6 +38,8 @@ const say = (n) => n.text || `${n.title} is one of my ${NODES[n.section].label.t
 
 /** question -> { title, text, sources: node ids, kind: 'given' | 'blocked' | 'unknown' } */
 export function answer(question) {
+  const written = WRITTEN.get(words(question).join(' '))
+  if (written) return { kind: 'given', text: written.text, sources: written.sources.filter((id) => NODES[id]) }
   const q = question.toLowerCase()
   if (/\b(clients?|customers?|confidential|nda)\b/.test(q)) return { kind: 'blocked', text: 'Client details are confidential, so this isn’t in the graph.', sources: [] }
   if (/\b(phone|address|salary|age|old|birthday|married|password)\b/.test(q)) return { kind: 'blocked', text: 'That’s personal, so this isn’t in the graph.', sources: [] }

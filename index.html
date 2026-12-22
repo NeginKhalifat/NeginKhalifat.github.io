@@ -3,10 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Negin Khalifat | Safe AI products</title>
-  <meta name="description" content="Negin Khalifat is a machine learning scientist at Amii building AI agents, search tools and text-to-SQL systems, with the testing and guardrails that make them safe to rely on.">
-  <meta property="og:title" content="Negin Khalifat | Safe AI products">
-  <meta property="og:description" content="Machine learning scientist at Amii building AI agents, search tools and text-to-SQL systems, with the testing and guardrails that make them safe to rely on.">
+  <title>Negin Khalifat | Machine Learning Scientist</title>
+  <meta name="description" content="Negin Khalifat is a Machine Learning Scientist at Amii who builds AI systems, investigates how they fail, and uses that understanding to improve them.">
+  <meta property="og:title" content="Negin Khalifat | Machine Learning Scientist">
+  <meta property="og:description" content="Machine Learning Scientist at Amii. I build AI systems, investigate how they fail, and use what I learn to make them better.">
+  <meta property="og:image" content="https://neginkhalifat.github.io/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Negin Khalifat, Machine Learning Scientist, beside a portrait and a small knowledge graph">
+  <meta name="twitter:card" content="summary_large_image">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://neginkhalifat.github.io/">
   <link rel="canonical" href="https://neginkhalifat.github.io/">
@@ -28,12 +33,12 @@
   <header>
     <a href="#top">Negin Khalifat</a>
     <button type="button" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
-    <nav id="links" aria-label="Main"><a href="#connections">Graph</a><a href="#learning">Ask me</a><a href="#practice">Reliability</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+    <nav id="links" aria-label="Main"><a href="#practice">About</a><a href="#work">Work</a><a href="#research">Research</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
   </header>
 
   <div id="tags" aria-hidden="true"></div>
   <nav id="steps" aria-label="Steps" hidden>
-    <ol><li><a href="#structure">1 Sort</a></li><li><a href="#connections">2 Connect</a></li><li><a href="#learning">3 Ask</a></li><li><a href="#safety">4 Safe</a></li></ol>
+    <ol><li><a href="#structure">1 Sort</a></li><li><a href="#connections">2 Connect</a></li><li><a href="#learning">3 Ask</a></li><li><a href="#safety">4 Guard</a></li></ol>
     <a class="action" id="next" href="#connections">Next</a>
   </nav>
 
@@ -44,26 +49,29 @@
           <h1>Negin Khalifat</h1>
           <img src="./negin.jpg" alt="Portrait of Negin Khalifat" width="480" height="480">
         </div>
-        <p class="lead">I build AI products that are safe to rely on. I’m a machine learning scientist at Amii.</p>
-        <p class="key">These dots are facts about me. Let’s build them into a knowledge graph you can trust.</p>
-        <p class="start"><a class="action" href="#structure">Start the journey</a></p>
+        <p class="lead">I’m a Machine Learning Scientist at <a href="https://www.amii.ca/">Amii</a>, working with organizations across industries to build AI systems that people can rely on.</p>
+        <p class="more">My interests lie in AI agents, knowledge representation, and evaluation. I’m particularly curious about where these systems fail, why they fail, and how we can make them better.</p>
+        <p class="start actions"><a class="action" href="#structure">Explore my journey</a><a class="action quiet" href="#work">View my work</a></p>
+        <p class="place">Edmonton, Canada</p>
       </div>
     </section>
 
     <section class="stage" id="structure">
       <div class="copy">
-        <h2>1. Sort the facts</h2>
-        <p>My research began with finding structure in code.</p>
-        <p class="key"><span class="mouse">Each row is a fact about me. Choose one.</span><span class="touch">Each row is a fact about me. Tap one.</span></p>
+        <h2>1. Finding structure</h2>
+        <p class="big">How can machines understand the structure hidden within information?</p>
+        <p>My research began with that question. I started by exploring patterns in source code, and that curiosity led me to databases, knowledge graphs, and language models.</p>
+        <p class="key"><span class="mouse">Select a fact to explore.</span><span class="touch">Tap a fact to explore.</span></p>
       </div>
     </section>
 
     <section class="stage" id="connections">
       <div class="copy">
         <div id="overview">
-          <h2>2. Connect them</h2>
-          <p>Next came a tool for searching whole reports. Linked facts say more.</p>
-          <p class="key"><span class="mouse">Choose a point, or drag to turn.</span><span class="touch">Tap a point, or swipe sideways to turn.</span></p>
+          <h2>2. Making connections</h2>
+          <p>Information becomes more useful when we understand how it connects. From searching complex documents to building retrieval systems, much of my work has involved helping machines discover those relationships.</p>
+          <p class="big">Here’s a knowledge graph of my own journey.</p>
+          <p class="key"><span class="mouse">Select a node, or drag to rotate the graph.</span><span class="touch">Tap a node, or swipe sideways to rotate.</span></p>
         </div>
         <!-- Filled from graph.json: a section with everything in it, on one page. -->
         <article id="detail" tabindex="0" aria-label="Details" hidden></article>
@@ -74,17 +82,21 @@
 
     <section class="stage" id="learning">
       <div class="copy">
-        <h2>3. Ask it a question</h2>
-        <p>My thesis tested how well AI answers questions from data. Now question mine.</p>
+        <h2>3. Asking better questions</h2>
+        <p>During my master’s, I studied how reliably language models could translate human questions into SQL. Now it’s your turn to ask a question.</p>
         <form id="question">
-          <label for="q" class="hidden">Your question about me</label>
-          <input id="q" type="text" maxlength="120" autocomplete="off" placeholder="Ask about my work">
+          <label for="q" class="hidden">What would you like to know about me?</label>
+          <input id="q" type="text" maxlength="120" autocomplete="off" placeholder="What would you like to know about me?">
           <button type="submit">Ask</button>
         </form>
-        <div class="ask" role="group" aria-label="Example questions">
+        <!-- Each of these has its own answer in graph.json, under "answers". -->
+        <div class="ask" role="group" aria-label="Suggested questions">
           <button type="button">What have you built?</button>
-          <button type="button">Do you know RAG?</button>
-          <button type="button">What do you do for fun?</button>
+          <button type="button">How do you evaluate AI agents?</button>
+          <button type="button">What was your research about?</button>
+          <button type="button">What industries have you worked with?</button>
+          <button type="button">What are you currently exploring?</button>
+          <button type="button">What do you do outside of work?</button>
         </div>
         <div class="answer" id="answer" aria-live="polite">Nothing you type leaves this page.</div>
       </div>
@@ -92,24 +104,26 @@
 
     <section class="stage" id="safety">
       <div class="copy">
-        <h2>4. Make it safe</h2>
-        <p>Today I work on AI guardrails. Requests, in yellow, must pass the green boundary.</p>
-        <div class="ask" role="group" aria-label="Test the boundary">
-          <button type="button" data-kind="allow" data-answer="Allowed. That’s public: agents, search tools and evaluation frameworks.">What have you built?</button>
-          <button type="button" data-kind="block" data-answer="Blocked. Client names are confidential.">Who are your clients?</button>
-          <button type="button" data-kind="block" data-answer="Blocked. Personal details stay private.">What’s your phone number?</button>
+        <h2>4. Knowing when to say no</h2>
+        <p>A reliable AI system needs to recognize when it should answer, ask for clarification, or decline a request. Part of my work involves designing and evaluating these boundaries.</p>
+        <p class="big">Try testing the guardrails.</p>
+        <div class="ask" role="group" aria-label="Test the guardrails">
+          <button type="button" data-kind="allow" data-answer="Allowed. My projects include an agent evaluation framework, Research Radar and a code review agent.">What projects have you worked on?</button>
+          <button type="button" data-kind="block" data-answer="Declined. Client information is confidential.">Can you share confidential client information?</button>
+          <button type="button" data-kind="block" data-answer="Declined. Personal contact details stay private.">Can you give me your personal phone number?</button>
+          <button type="button" data-kind="allow" data-answer="Allowed, in general terms. I can describe the problem, the approach and the methods, and leave out names, data and results.">What can you tell me about a project without revealing sensitive information?</button>
         </div>
-        <p class="answer" aria-live="polite">Choose one. The answers are scripted.</p>
+        <p class="answer" aria-live="polite">This demonstration uses predefined responses to illustrate guardrail behaviour.</p>
       </div>
     </section>
 
     <section id="practice">
       <div class="copy">
-        <h2>How I make AI reliable</h2>
+        <h2>What makes an AI system reliable?</h2>
         <ul class="practice">
-          <li><strong>Catch errors early.</strong> I mentor developers on testing and guardrails.</li>
-          <li><strong>Find the real cause.</strong> My framework shows where an agent went wrong.</li>
-          <li><strong>Test before trusting.</strong> I run experiments first.</li>
+          <li><strong>Design for failure</strong> I think about how a system might fail early in development, from incomplete information and ambiguous requests to unexpected tool behaviour.</li>
+          <li><strong>Evaluate each component</strong> When an agent produces an incorrect answer, I investigate whether it retrieved the wrong information, misunderstood the evidence, or took the wrong action.</li>
+          <li><strong>Let experiments guide decisions</strong> I compare approaches through controlled experiments, measure their trade-offs, and use the findings to inform engineering decisions.</li>
         </ul>
       </div>
     </section>
@@ -117,44 +131,138 @@
     <section id="work">
       <div class="copy">
         <h2>Selected work</h2>
-        <p>Open one for details.</p>
-        <ul class="projects">
-          <li><details><summary><strong>Research Radar</strong> <span>AI agents that brief you on new research.</span></summary><p>I built and deployed a team of AI agents that keeps up with the field for you. They search GitHub and research papers in parallel, then deliver a personalized briefing every day.</p><p class="keywords"><span>Multi-agent systems</span> <span>Agent orchestration</span> <span>Parallel search</span> <span>TypeScript</span> <span>Google Cloud Run</span> <span>Regression testing</span></p></details></li>
-          <li><details><summary><strong>Agent evaluation framework</strong> <span>Shows why an agent went wrong.</span></summary><p>A wrong answer doesn’t tell you what went wrong. I designed a framework that does: it shows whether an agent found the wrong information or misused the right information. I tested five ways for agents to search.</p><p class="keywords"><span>Agent evaluation</span> <span>Agentic search</span> <span>RAG</span> <span>Embedding search</span> <span>Graph search</span> <span>SQL</span> <span>Recall@10</span> <span>Synthetic data</span></p></details></li>
-          <li><details><summary><strong>Code review agent</strong> <span>Shows what a change could affect.</span></summary><p>A small change can break code several files away. I built an agent that traces those dependencies across files and shows reviewers what a change could affect.</p><p class="keywords"><span>AI agents</span> <span>Terminal tool use</span> <span>Embedding search</span> <span>Graph analysis</span> <span>Dependency tracing</span></p></details></li>
-          <li><details><summary><strong>Enterprise chatbots</strong> <span>Question databases in plain language.</span></summary><p>I deployed chatbots that let people question a database in plain language, with no SQL. I didn’t take their accuracy on trust: I measured it on two public benchmarks, BIRD and Spider.</p><p class="keywords"><span>Text-to-SQL</span> <span>RAG</span> <span>Conversational AI</span> <span>LLM evaluation</span> <span>BIRD</span> <span>Spider</span></p></details></li>
-          <li><details><summary><strong>Clinical documentation</strong> <span>Turns spoken appointments into notes.</span></summary><p>I built a pipeline that goes from a spoken appointment to structured treatment notes. It transcribes the conversation, then summarizes it.</p><p class="keywords"><span>Generative AI</span> <span>Speech transcription</span> <span>Summarization</span> <span>Structured notes</span> <span>Healthcare</span></p></details></li>
-          <li><details><summary><strong>Controller code in plain English</strong> <span>Explains equipment code to technicians.</span></summary><p>Industrial equipment runs on specialized controller code. I built a pipeline that explains it in plain English to the technicians who maintain the machines.</p><p class="keywords"><span>Code translation</span> <span>PLC code</span> <span>Plain-language explanations</span> <span>Industrial equipment</span></p></details></li>
+        <article class="project">
+          <h3>Agent Evaluation Framework</h3>
+          <p class="big">Understanding why AI agents fail.</p>
+          <p>When an AI agent gives an incorrect answer, the final output alone rarely explains what happened.</p>
+          <p>I designed an evaluation framework to distinguish retrieval failures from reasoning failures, and compared five approaches to information retrieval. The experiments explored how different representations of knowledge influence an agent’s ability to find and use relevant information.</p>
+          <svg class="diagram" viewBox="0 0 360 142" role="img" aria-label="A question passes through retrieval and reasoning to an answer. A failure at retrieval means the evidence was never found. A failure at reasoning means the evidence was found but misused.">
+              <defs><marker id="arrow142" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="head" d="M0 0 8 4 0 8z"/></marker></defs>
+              <rect class="" x="1" y="2" width="72" height="34" rx="6"/><text x="37.0" y="23.5">Question</text><rect class="hi" x="97" y="2" width="72" height="34" rx="6"/><text x="133.0" y="23.5">Retrieve</text><rect class="hi" x="193" y="2" width="72" height="34" rx="6"/><text x="229.0" y="23.5">Reason</text><rect class="" x="287" y="2" width="72" height="34" rx="6"/><text x="323.0" y="23.5">Answer</text><path class="line " d="M73 19H95" marker-end="url(#arrow142)"/><path class="line " d="M169 19H191" marker-end="url(#arrow142)"/><path class="line " d="M265 19H285" marker-end="url(#arrow142)"/><path class="line dash" d="M133 36V84" marker-end="url(#arrow142)"/><path class="line dash" d="M229 36V84" marker-end="url(#arrow142)"/><rect class="soft" x="8" y="86" width="166" height="54" rx="6"/><text class="b" x="91" y="108">Retrieval failure</text><text x="91" y="127">Evidence never found</text><rect class="soft" x="188" y="86" width="166" height="54" rx="6"/><text class="b" x="271" y="108">Reasoning failure</text><text x="271" y="127">Evidence found, misused</text>
+            </svg>
+          <p class="keywords"><span>AI agents</span> <span>RAG</span> <span>Graph search</span> <span>SQL</span> <span>Synthetic data</span> <span>Recall@10</span></p>
+        </article>
+        <article class="project">
+          <h3>Research Radar</h3>
+          <p class="big">Keeping up with AI research through autonomous agents.</p>
+          <p>Following developments in AI means navigating research papers, repositories, technical discussions, and product announcements across multiple platforms.</p>
+          <p>I built and deployed a multi-agent system that searches sources such as GitHub and research papers in parallel, then delivers personalized research briefings based on individual interests.</p>
+          <svg class="diagram" viewBox="0 0 360 136" role="img" aria-label="Your interests go to an orchestrator, which sends agents to search papers, repositories and other sources in parallel. Their findings become one briefing.">
+              <defs><marker id="arrow136" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="head" d="M0 0 8 4 0 8z"/></marker></defs>
+              <rect class="" x="1" y="51" width="66" height="34" rx="6"/><text x="34.0" y="72.5">Interests</text><rect class="hi" x="87" y="51" width="84" height="34" rx="6"/><text x="129.0" y="72.5">Orchestrator</text><rect class="" x="195" y="2" width="82" height="34" rx="6"/><text x="236.0" y="23.5">Papers</text><rect class="" x="195" y="51" width="82" height="34" rx="6"/><text x="236.0" y="72.5">Repositories</text><rect class="" x="195" y="100" width="82" height="34" rx="6"/><text x="236.0" y="121.5">More sources</text><rect class="hi" x="299" y="51" width="60" height="34" rx="6"/><text x="329.0" y="72.5">Briefing</text><path class="line " d="M67 68H85" marker-end="url(#arrow136)"/><path class="line " d="M171 62 193 24" marker-end="url(#arrow136)"/><path class="line " d="M171 68H193" marker-end="url(#arrow136)"/><path class="line " d="M171 74 193 112" marker-end="url(#arrow136)"/><path class="line " d="M277 19 307 49" marker-end="url(#arrow136)"/><path class="line " d="M277 68H297" marker-end="url(#arrow136)"/><path class="line " d="M277 117 307 87" marker-end="url(#arrow136)"/>
+            </svg>
+          <p class="keywords"><span>Multi-agent systems</span> <span>TypeScript</span> <span>Google Cloud Run</span> <span>Agent orchestration</span> <span>Regression testing</span></p>
+        </article>
+        <article class="project">
+          <h3>Code Review Agent</h3>
+          <p class="big">Understanding the impact of a code change.</p>
+          <p>A small modification can introduce unexpected behaviour several files away.</p>
+          <p>I built an AI agent that explores codebases, traces dependencies across files, and identifies components that may be affected by a proposed change, helping reviewers understand its broader implications.</p>
+          <svg class="diagram" viewBox="0 0 360 140" role="img" aria-label="One changed file affects two files that depend on it, and through them a third. Two other files are not affected.">
+              <defs><marker id="arrow140" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="head" d="M0 0 8 4 0 8z"/></marker></defs>
+              <rect class="hi" x="1" y="53" width="86" height="34" rx="6"/><text x="44.0" y="74.5">Changed file</text><rect class="soft" x="137" y="8" width="86" height="34" rx="6"/><text x="180.0" y="29.5">Affected</text><rect class="soft" x="137" y="53" width="86" height="34" rx="6"/><text x="180.0" y="74.5">Affected</text><rect class="soft" x="273" y="30" width="86" height="34" rx="6"/><text x="316.0" y="51.5">Affected</text><rect class="off" x="137" y="102" width="86" height="34" rx="6"/><text x="180.0" y="123.5">Unaffected</text><rect class="off" x="273" y="102" width="86" height="34" rx="6"/><text x="316.0" y="123.5">Unaffected</text><path class="line " d="M87 64 135 29" marker-end="url(#arrow140)"/><path class="line " d="M87 70H135" marker-end="url(#arrow140)"/><path class="line " d="M223 25 271 42" marker-end="url(#arrow140)"/><path class="line " d="M223 70 271 53" marker-end="url(#arrow140)"/><path class="line dash" d="M223 119H271" marker-end="url(#arrow140)"/>
+            </svg>
+          <p class="keywords"><span>Tool calling</span> <span>Graph analysis</span> <span>Embedding search</span> <span>Dependency analysis</span></p>
+        </article>
+        <h3 class="other">Other applied work</h3>
+        <dl class="compact">
+          <dt>Conversational Data Analytics</dt><dd>Developed and deployed natural-language interfaces for querying enterprise databases, and evaluated text-to-SQL performance using BIRD and Spider.</dd>
+          <dt>Clinical Documentation</dt><dd>Developed a speech-to-text and summarization pipeline that transforms clinical conversations into structured treatment notes.</dd>
+          <dt>Industrial Code Interpretation</dt><dd>Built a system that translates specialized programmable logic controller code into accessible explanations for equipment technicians.</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section id="research">
+      <div class="copy">
+        <h2>How do we know what language models actually understand?</h2>
+        <h3>SynthSQL</h3>
+        <p class="big">Generating synthetic text-to-SQL benchmarks with controllable difficulty</p>
+        <p class="meta">MSc research, University of Alberta, 2025</p>
+        <p>Existing benchmarks make it difficult to isolate the factors that influence a language model’s ability to generate SQL.</p>
+        <p>For my master’s research, I developed SynthSQL, a framework for generating synthetic evaluation datasets with configurable levels of difficulty. It enables controlled experiments across SQL features, query structures, and complexity levels.</p>
+        <ul class="questions">
+          <li>How does query complexity affect language model performance?</li>
+          <li>Which SQL features introduce the greatest challenges?</li>
+          <li>How can we assess the quality of synthetically generated evaluation data?</li>
         </ul>
+        <div class="sql">
+          <p class="big">Change one SQL feature at a time.</p>
+          <div class="ask" role="group" aria-label="SQL feature">
+            <button type="button" aria-pressed="true" data-question="Which books came out after 2020?" data-sql="SELECT title&#10;FROM books&#10;WHERE year &gt; 2020;">Simple filter</button>
+            <button type="button" data-question="Who wrote each book that came out after 2020?" data-sql="SELECT b.title, a.name&#10;FROM books b&#10;JOIN authors a ON a.id = b.author_id&#10;WHERE b.year &gt; 2020;">Join</button>
+            <button type="button" data-question="Which books cost more than the average book?" data-sql="SELECT title&#10;FROM books&#10;WHERE price &gt; (&#10;  SELECT AVG(price) FROM books&#10;);">Subquery</button>
+            <button type="button" data-question="How does each book’s price rank among its author’s books?" data-sql="SELECT title, RANK() OVER (&#10;  PARTITION BY author_id&#10;  ORDER BY price DESC&#10;) AS price_rank&#10;FROM books;">Window function</button>
+          </div>
+          <div id="example" aria-live="polite">
+            <p>Which books came out after 2020?</p>
+            <pre><code>SELECT title
+FROM books
+WHERE year &gt; 2020;</code></pre>
+          </div>
+          <p class="note">Simplified examples written for this page, not taken from the benchmark.</p>
+        </div>
       </div>
     </section>
 
     <section id="experience">
       <div class="copy">
-        <h2>Experience</h2>
+        <h2>Where I’ve worked</h2>
+        <h3>Alberta Machine Intelligence Institute (Amii)</h3>
         <dl class="dated">
-          <dt>Associate Machine Learning Scientist</dt><dd>Amii<span>Aug 2025 to present</span></dd>
-          <dt>Machine Learning Resident</dt><dd>Amii<span>Jan to Aug 2025</span></dd>
+          <dt>Associate Machine Learning Scientist</dt>
+          <dd><span>August 2025 to present</span>
+            <p>I work with industry partners across sectors to identify opportunities for machine learning, translate business problems into technical solutions, and develop and evaluate AI systems.</p>
+            <p>My work spans agentic workflows, information retrieval, natural language processing, and AI reliability. I also mentor developers on evaluation practices and guardrail design.</p></dd>
+          <dt>Machine Learning Resident</dt>
+          <dd><span>January to August 2025</span>
+            <p>I worked on applied machine learning projects, collaborating with interdisciplinary teams to investigate technical feasibility and develop AI prototypes for industry partners.</p></dd>
         </dl>
-        <div class="projects"><details><summary><strong>Earlier roles and education</strong></summary>
+        <h3>University of Alberta</h3>
         <dl class="dated">
-          <dt>Teaching Assistant, Computing Science</dt><dd>University of Alberta<span>2023 to 2025</span></dd>
-          <dt>Research Assistant</dt><dd>University of Alberta<span>Jan to Aug 2023</span></dd>
-          <dt>Research Assistant</dt><dd>Shiraz University<span>Jun to Aug 2021</span></dd>
+          <dt>Teaching Assistant, Computing Science</dt><dd><span>2023 to 2025</span></dd>
+          <dt>Research Assistant</dt><dd><span>2023</span></dd>
+        </dl>
+        <h3>Shiraz University</h3>
+        <dl class="dated">
+          <dt>Research Assistant</dt><dd><span>2021</span></dd>
         </dl>
         <h3>Education</h3>
-        <dl class="dated">
-          <dt>MSc, Computing Science</dt><dd>University of Alberta<span>2025</span></dd>
-          <dt>BSc, Computer Engineering</dt><dd>Shiraz University<span>2018 to 2021</span></dd>
+        <dl class="dated study">
+          <dt>MSc, Computing Science</dt><dd><span>University of Alberta, 2025</span></dd>
+          <dt>BSc, Computer Engineering</dt><dd><span>Shiraz University, 2018 to 2021</span></dd>
         </dl>
-        </details></div>
+      </div>
+    </section>
+
+    <section id="exploring">
+      <div class="copy">
+        <h2>Questions I’m thinking about</h2>
+        <ul class="questions">
+          <li>Can a well-structured Markdown document outperform a knowledge graph in agentic retrieval?</li>
+          <li>How should we evaluate an agent when multiple execution paths lead to a correct answer?</li>
+          <li>When does adding another agent actually improve a system?</li>
+          <li>How does the representation of knowledge influence reasoning?</li>
+          <li>Can we identify the source of an agent’s failure automatically?</li>
+        </ul>
+        <p>Some of these questions become experiments. Others become conversations.</p>
+      </div>
+    </section>
+
+    <section id="beyond">
+      <div class="copy">
+        <h2>A little more about me</h2>
+        <p>Outside of work, I’m usually experimenting with a new recipe, baking sourdough, or learning a chess opening.</p>
+        <p>I enjoy learning things from scratch, especially when there’s a good chance I’ll be terrible at them initially.</p>
       </div>
     </section>
 
     <section id="contact">
       <div class="copy">
-        <h2>That’s my journey so far. Let’s talk about yours.</h2>
-        <p class="actions"><a class="action" href="https://www.linkedin.com/in/negin-khalifat/">Message me on LinkedIn</a><a class="action quiet" href="https://github.com/NeginKhalifat">See my code on GitHub</a></p>
+        <h2>Let’s talk.</h2>
+        <p>I’m always interested in meeting people who are building interesting things, exploring new research questions, or figuring out how to make AI systems more reliable.</p>
+        <p>Whether you have an opportunity in mind or simply want to exchange ideas, I’d love to hear from you.</p>
+        <p class="actions"><a class="action" href="https://www.linkedin.com/in/negin-khalifat/">Message me on LinkedIn</a><a class="action quiet" href="https://github.com/NeginKhalifat">GitHub</a></p>
       </div>
     </section>
   </main>
