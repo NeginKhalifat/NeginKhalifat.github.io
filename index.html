@@ -35,26 +35,27 @@
   <main id="main">
     <section class="stage" id="top">
       <div class="copy">
-        <h1>I build AI products that are safe to rely on.</h1>
-        <p>I’m a machine learning scientist at Amii, turning complexity into intelligent systems.</p>
-        <p class="key"><span class="dot"></span>Each dot is a piece of information. <span class="dot unchecked"></span>Yellow ones haven’t been checked. The labelled ones are about me: choose one, or scroll to put them in order.</p>
+        <h1>Negin Khalifat</h1>
+        <p class="lead">I build AI products that are safe to rely on. I’m a machine learning scientist at Amii.</p>
+        <p class="key">Get to know me by building a knowledge graph. These dots are scattered facts about me. In four steps, they become something you can ask questions.</p>
+        <p class="start"><a class="action" href="#structure">Start building</a></p>
       </div>
     </section>
 
     <section class="stage" id="structure">
       <div class="copy">
-        <h2>First, give the data a structure.</h2>
-        <p>My master’s research, SynthSQL, tests how accurately language models turn questions into SQL, and which parts of a query trip them up.</p>
-        <p class="key">The same facts, now checked and sorted into tables. Point at a row to see what it links to, or choose it to open it.</p>
+        <h2>1. Sort the facts</h2>
+        <p>Every knowledge graph starts with clean data. Each row here is one fact about me: a job, a degree, or something I built.</p>
+        <p class="key">Point at a row to see what it links to, or choose it to read more.</p>
       </div>
     </section>
 
     <section class="stage" id="connections">
       <div class="copy">
         <div id="overview">
-          <h2>Then, connect what you know.</h2>
-          <p>The rows become a knowledge graph of my background, where every line is a real relationship.</p>
-          <p class="key">Point at something to light up its links, choose it to open it, or drag to turn the graph.</p>
+          <h2>2. Connect them</h2>
+          <p>Tables keep facts apart. A knowledge graph joins them, so you can see which job led to which project.</p>
+          <p class="key">Choose a point to read about it, or drag to turn the graph.</p>
         </div>
         <!-- Filled from graph.json: a section with everything in it, on one page. -->
         <article id="detail" tabindex="0" aria-label="Details" hidden></article>
@@ -65,21 +66,26 @@
 
     <section class="stage" id="learning">
       <div class="copy">
-        <h2>Let it learn from the connections.</h2>
-        <p>Now a model can use what it knows: a question goes in, and an answer comes out.</p>
-        <div class="ask" data-kind="signal" role="group" aria-label="Ask a question">
-          <button type="button" data-answer="AI agents, search tools, and chatbots that query databases in plain language.">What do you build?</button>
-          <button type="button" data-answer="Computing science. My thesis, SynthSQL, tests how well language models write SQL.">What did you study?</button>
-          <button type="button" data-answer="Sourdough, chess, cooking and traveling.">What do you do for fun?</button>
+        <h2>3. Ask it a question</h2>
+        <p>Now the graph can answer for me. It only uses the facts you just saw, so it never makes anything up.</p>
+        <form id="question">
+          <label for="q" class="hidden">Your question about me</label>
+          <input id="q" type="text" maxlength="120" autocomplete="off" placeholder="Ask about my work">
+          <button type="submit">Ask</button>
+        </form>
+        <div class="ask" role="group" aria-label="Example questions">
+          <button type="button">What have you built?</button>
+          <button type="button">Do you know RAG?</button>
+          <button type="button">What do you do for fun?</button>
         </div>
-        <p class="answer" aria-live="polite">Choose a question to send it through the network.</p>
+        <div class="answer" id="answer" aria-live="polite">Type a question or choose one. Nothing you type leaves this page.</div>
       </div>
     </section>
 
     <section class="stage" id="safety">
       <div class="copy">
-        <h2>And put a boundary around it.</h2>
-        <p>A useful system also knows what it shouldn’t do. The green boundary checks every request, shown in yellow, before it reaches the model.</p>
+        <h2>4. Make it safe</h2>
+        <p>A good system also knows what it shouldn’t answer. Every request, in yellow, has to pass the green boundary before it reaches the model.</p>
         <div class="ask" role="group" aria-label="Test the boundary">
           <button type="button" data-kind="allow" data-answer="Allowed. That’s public: agents, search tools and evaluation frameworks.">What have you built?</button>
           <button type="button" data-kind="block" data-answer="Blocked. Client names are confidential.">Who are your clients?</button>

@@ -22,6 +22,8 @@ a { color: inherit; }
 
 header { position: fixed; inset: 0 0 auto; z-index: 3; display: flex; justify-content: space-between; align-items: baseline; padding: 1.5rem var(--gutter) 2.25rem; pointer-events: none; background: linear-gradient(var(--fog) 60%, transparent); }
 header a { white-space: nowrap; text-decoration: none; font-weight: 700; pointer-events: auto; padding: .4rem 0; }
+header > a { font-size: 1.5rem; font-weight: 800; letter-spacing: -.02em; }
+.webgl.intro header > a { visibility: hidden; }
 header nav { display: flex; gap: 1.5rem; }
 header nav a { font-weight: 500; }
 header a:hover { text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 2px; }
@@ -43,11 +45,13 @@ section { scroll-margin-top: 4rem; }
 .webgl .stage .copy.released { position: absolute; }
 .copy { width: min(31rem, 41vw); }
 #top .copy { width: min(40rem, 50vw); }
-h1 { font-size: clamp(2.75rem, 6.4vw, 5.75rem); font-weight: 800; line-height: .98; letter-spacing: -.035em; text-wrap: balance; }
+h1 { font-size: clamp(3.75rem, 9vw, 8rem); font-weight: 800; line-height: .92; letter-spacing: -.035em; text-wrap: balance; }
 h2 { font-size: clamp(2rem, 3.8vw, 3.25rem); font-weight: 750; line-height: 1.05; letter-spacing: -.025em; text-wrap: balance; }
 h1 + p, h2 + p { margin-top: 1.5rem; }
 p { color: var(--slate); max-width: 29rem; }
-#top p:not(.key) { font-size: 1.3rem; }
+#top .lead { font-size: 1.4rem; line-height: 1.4; color: var(--ink); font-weight: 550; }
+#top .key { font-size: 1.125rem; }
+.start { margin-top: 1.5rem; }
 
 .practice { list-style: none; padding: 0; margin-top: 2rem; display: grid; gap: 1rem; color: var(--slate); }
 .practice strong { display: block; color: var(--safe); font-weight: 700; }
@@ -84,9 +88,15 @@ h2 + .meta { margin-top: .75rem; }
 
 /* What the picture shows and what to do with it. */
 .key { margin-top: 1.25rem; font-size: 1rem; }
-.dot { display: inline-block; width: .7em; height: .7em; border-radius: 50%; background: var(--ink); margin-right: .4em; }
-.dot.unchecked { background: var(--caution); margin-left: .2em; }
 html:not(.webgl) .key { display: none; }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+#question { display: flex; gap: .5rem; margin-top: 1.5rem; }
+#question input { flex: 1; min-width: 0; font: inherit; font-size: 1.0625rem; color: var(--ink); background: #fff; border: 2px solid var(--ink); border-radius: 99px; padding: .6rem 1.1rem .5rem; pointer-events: auto; }
+#question input::placeholder { color: var(--slate); opacity: 1; }
+#question button { font: inherit; font-weight: 650; color: #fff; background: var(--ink); border: 0; border-radius: 99px; padding: .6rem 1.4rem .5rem; cursor: pointer; }
+#question button:hover { background: var(--safe); }
+#question + .ask { margin-top: .75rem; }
 
 .ask { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.5rem; }
 .ask button { font: inherit; font-size: 1rem; font-weight: 650; line-height: 1.2; text-align: left; color: var(--ink); background: var(--fog); border: 2px solid var(--ink); border-radius: 99px; padding: .6rem 1rem .5rem; cursor: pointer; }
@@ -94,8 +104,15 @@ html:not(.webgl) .key { display: none; }
 .ask button[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: #fff; }
 /* Room for two lines, so the text above does not jump when the answer arrives. */
 .answer { margin-top: 1.25rem; min-height: 3.1em; }
-.answer:is(.given, .blocked) { color: var(--ink); font-weight: 600; border-left: 4px solid var(--safe); padding-left: .9rem; }
-.answer.blocked { border-color: var(--caution); }
+.answer:is(.given, .blocked, .unknown) { color: var(--ink); font-weight: 600; border-left: 4px solid var(--safe); padding-left: .9rem; }
+.answer:is(.blocked, .unknown) { border-color: var(--caution); }
+/* A fixed height keeps the question box still while answers of different lengths come and go. */
+#answer { height: 11rem; overflow-y: auto; color: var(--slate); font-size: 1rem; line-height: 1.45; scrollbar-width: thin; }
+#answer:is(.given, .blocked, .unknown) p { color: var(--ink); }
+#answer strong { display: block; font-weight: 750; }
+#answer:is(.given, .blocked, .unknown) { font-weight: 450; }
+#answer .sources { margin-top: .5rem; font-weight: 400; }
+.sources button { font: inherit; font-weight: 650; color: var(--safe); background: none; border: 0; padding: .1rem .2rem; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
 
 #tags span { position: fixed; left: 0; top: 0; z-index: 1; visibility: hidden; pointer-events: none; white-space: nowrap; font-size: .9375rem; font-weight: 650; line-height: 1.2; padding: .25rem .5rem .15rem; background: rgb(227 234 237 / .85); border-radius: 4px; }
 #tags .request { background: var(--caution); color: var(--ink); }
@@ -123,7 +140,12 @@ html:not(.webgl) #scene { display: none; }
   #nodes button { font-size: .875rem; padding: .45rem .7rem .35rem; }
   #nodes button.item { font-size: .8125rem; }
   .webgl #detail { max-height: 40svh; }
-  .key { font-size: .9375rem; }
+  header > a { font-size: 1.25rem; }
+  .key, #top .key { font-size: 1rem; }
+  #top .lead { font-size: 1.2rem; }
+  h1 + p, h2 + p { margin-top: 1rem; }
+  #question { margin-top: 1rem; }
+  #answer { height: 9.75rem; font-size: .9375rem; line-height: 1.4; }
   .ask { gap: .5rem; margin-top: 1rem; }
   .ask button { font-size: .875rem; padding: .55rem .75rem .45rem; }
   .answer { margin-top: 1rem; }
@@ -132,10 +154,17 @@ html:not(.webgl) #scene { display: none; }
 /* Short screens, such as a phone on its side: smaller text so each step fits in view. */
 @media (max-height: 520px) {
   body { font-size: .9375rem; line-height: 1.4; }
-  h1 { font-size: 2.4rem; }
+  h1 { font-size: 3.25rem; }
+  #question { margin-top: .6rem; }
+  #question :is(input, button) { padding-block: .35rem .25rem; }
+  #question + .ask { margin-top: .5rem; }
+  #answer { height: 5.25rem; font-size: .875rem; line-height: 1.3; }
+  header { padding-block: 1rem 1.5rem; }
+  header > a { font-size: 1.2rem; }
+  .start { margin-top: .75rem; }
   h2 { font-size: 1.6rem; }
-  #top p:not(.key) { font-size: 1.05rem; }
-  .key { margin-top: .6rem; font-size: .875rem; }
+  #top .lead { font-size: 1.05rem; }
+  .key, #top .key { margin-top: .6rem; font-size: .9rem; }
   .ask { gap: .4rem; margin-top: .75rem; }
   .ask button { font-size: .8125rem; padding: .4rem .65rem .3rem; border-width: 1.5px; }
   .answer { margin-top: .75rem; min-height: 2.8em; }

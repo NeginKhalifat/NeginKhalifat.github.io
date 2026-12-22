@@ -5,6 +5,7 @@ Static site: Vite + Three.js, no backend.
 - `npm run dev` runs it locally; `npm run build` writes `dist/`.
 - `graph.json` is the whole knowledge graph: points, text and links. Work holds only positions, Education only degrees; `links` joins them to projects.
 - All other text is in `index.html`.
+- `src/ask.js` answers visitors' questions from `graph.json`, in the browser, without a language model.
 - `src/shapes.js` holds the particle shapes; `src/scene.js` draws them; `src/main.js` handles scrolling and clicks.
 
 ## Deploy free on GitHub Pages

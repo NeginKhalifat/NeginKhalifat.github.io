@@ -1,5 +1,6 @@
 import { createScene } from './scene.js'
 import { NODES, TABLE, TABLES } from './graph.js'
+import { answer } from './ask.js'
 import { BOUNDARY } from './shapes.js'
 
 const $ = (q) => document.querySelector(q)
@@ -27,6 +28,7 @@ const GRAPH = 2 // the step that shows the knowledge graph
 let active = 0
 function placeText() {
   active = getStage()
+  document.documentElement.classList.toggle('intro', active === 0) // the headline is the name, so the header does not repeat it
   stages.forEach((section, i) => {
     const copy = storyCopies[i], h = copy.offsetHeight
     const y = Math.max(HEADER, portrait.matches ? innerHeight - h - MARGIN : (innerHeight - h) / 2)
@@ -143,20 +145,50 @@ function goTo(i) {
 // Pinned text cannot scroll itself into view, so bring its step up when the keyboard reaches it.
 storyCopies.forEach((copy, i) => copy.addEventListener('focusin', () => { if (scene && i !== active) goTo(i) }))
 
-// Questions for the last two pictures. The answers are written in index.html; nothing is sent.
-for (const group of document.querySelectorAll('.ask')) {
-  const answer = group.nextElementSibling, all = [...group.querySelectorAll('button')]
+// Step 3: answers come from the graph (ask.js), with buttons that open the facts they came from.
+const examples = [...document.querySelectorAll('#learning .ask button')]
+let asked = 0
+async function askGraph(question) {
+  const turn = ++asked, out = $('#answer')
+  examples.forEach((b) => b.setAttribute('aria-pressed', b.textContent === question))
+  out.className = 'answer'
+  out.textContent = 'Searching the graph…'
+  await scene?.ask('signal')
+  if (turn !== asked) return // a newer question replaced this one
+  const { title, text, sources, kind } = answer(question)
+  out.classList.add(kind)
+  const said = element('p', { textContent: text })
+  if (title) said.prepend(element('strong', { textContent: title }))
+  out.replaceChildren(said)
+  if (sources.length) {
+    const from = element('p', { className: 'sources', textContent: sources.length > 1 ? 'Found in: ' : 'Open in the graph: ' })
+    for (const id of sources) from.append(element('button', { type: 'button', textContent: NODES[id].label, onclick: () => (scene ? openInGraph(id) : select(id)) }), ' ')
+    out.append(from)
+  }
+  out.scrollTop = 0
+}
+$('#question').onsubmit = (e) => {
+  e.preventDefault()
+  const question = $('#q').value.trim()
+  if (question) askGraph(question)
+  else $('#q').focus()
+}
+for (const b of examples) b.onclick = () => { $('#q').value = b.textContent; askGraph(b.textContent) }
+
+// Step 4: example requests. Their answers are written in index.html.
+for (const group of document.querySelectorAll('#safety .ask')) {
+  const out = group.nextElementSibling, all = [...group.querySelectorAll('button')]
   let latest = null
   for (const b of all) b.onclick = async () => {
     latest = b
-    const kind = b.dataset.kind || group.dataset.kind
+    const { kind } = b.dataset
     all.forEach((other) => other.setAttribute('aria-pressed', other === b))
-    answer.className = 'answer'
-    answer.textContent = kind === 'signal' ? 'Working through the network…' : 'Checking at the boundary…'
+    out.className = 'answer'
+    out.textContent = 'Checking at the boundary…'
     await scene?.ask(kind)
     if (latest !== b) return
-    answer.textContent = b.dataset.answer
-    answer.classList.add(kind === 'block' ? 'blocked' : 'given')
+    out.textContent = b.dataset.answer
+    out.classList.add(kind === 'block' ? 'blocked' : 'given')
   }
 }
 

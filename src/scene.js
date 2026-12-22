@@ -59,8 +59,8 @@ ${effects}
     float air = 4. * (a * (1. - a) + b * (1. - b) + c * (1. - c) + d * (1. - d));
     p += drift * air * .3;
 
-    // Yellow always means unchecked: loose data at the start, outside requests at the end.
-    float unchecked = max(max(aStray, step(aSeed, .3)) * (1. - a), aStray * d);
+    // Yellow means one thing only: a request that has not passed the boundary yet.
+    float unchecked = aStray * d;
     float onBoundary = smoothstep(1.98, 2.0, length(aP4)) * (1. - aStray) * d;
     vColor = mix(mix(uInk, uSafe, onBoundary), uCaution, unchecked);
 
