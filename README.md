@@ -1,0 +1,17 @@
+# Personal website
+
+Static site: Vite + Three.js, no backend.
+
+- `npm run dev` runs it locally; `npm run build` writes `dist/`.
+- `graph.json` is the whole knowledge graph: points, text and links. Work holds only positions, Education only degrees; `links` joins them to projects.
+- All other text is in `index.html`.
+- `src/shapes.js` holds the particle shapes; `src/scene.js` draws them; `src/main.js` handles scrolling and clicks.
+
+## Deploy free on GitHub Pages
+
+Push to `main` in a public GitHub repository, then set Settings > Pages > Source to "GitHub Actions".
+`.github/workflows/deploy.yml` builds and publishes on every push.
+
+## Photos
+
+Add `sourdough.jpg` and `travel.jpg` to `public/`. Each appears in the graph under Interests once its file exists.

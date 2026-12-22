@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Negin Khalifat | Safe AI products</title>
+  <meta name="description" content="Negin Khalifat is a machine learning scientist at Amii building AI agents, search tools and text-to-SQL systems, with the testing and guardrails that make them safe to rely on.">
+  <meta property="og:title" content="Negin Khalifat | Safe AI products">
+  <meta property="og:description" content="Machine learning scientist at Amii building AI agents, search tools and text-to-SQL systems, with the testing and guardrails that make them safe to rely on.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://neginkhalifat.github.io/">
+  <link rel="canonical" href="https://neginkhalifat.github.io/">
+  <meta name="theme-color" content="#E3EAED">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Negin Khalifat","jobTitle":"Associate Machine Learning Scientist",
+   "worksFor":{"@type":"Organization","name":"Alberta Machine Intelligence Institute (Amii)"},
+   "alumniOf":[{"@type":"CollegeOrUniversity","name":"University of Alberta"},{"@type":"CollegeOrUniversity","name":"Shiraz University"}],
+   "knowsAbout":["Machine learning", "Agentic AI", "Multi-agent systems", "AI agents", "LLM evaluation", "AI guardrails", "AI safety and reliability", "Retrieval-augmented generation (RAG)", "Text-to-SQL", "Natural language processing", "Generative AI", "Enterprise search", "Synthetic data", "Fine-tuning", "LangChain", "LangGraph"],
+   "sameAs":["https://www.linkedin.com/in/negin-khalifat/","https://github.com/NeginKhalifat"]}
+  </script>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <header>
+    <a href="#top">Negin Khalifat</a>
+    <nav aria-label="Main"><a href="#connections">Background</a><a href="#safety">Safety</a><a href="#work">Work</a><a href="#contact">Contact</a></nav>
+  </header>
+
+  <div id="tags" aria-hidden="true"></div>
+
+  <main id="main">
+    <section class="stage" id="top">
+      <div class="copy">
+        <h1>I build AI products that are safe to rely on.</h1>
+        <p>I’m a machine learning scientist at Amii, turning complexity into intelligent systems.</p>
+        <p class="key"><span class="dot"></span>Each dot is a piece of information. <span class="dot unchecked"></span>Yellow ones haven’t been checked. The labelled ones are about me: choose one, or scroll to put them in order.</p>
+      </div>
+    </section>
+
+    <section class="stage" id="structure">
+      <div class="copy">
+        <h2>First, give the data a structure.</h2>
+        <p>My master’s research, SynthSQL, tests how accurately language models turn questions into SQL, and which parts of a query trip them up.</p>
+        <p class="key">The same facts, now checked and sorted into tables. Point at a row to see what it links to, or choose it to open it.</p>
+      </div>
+    </section>
+
+    <section class="stage" id="connections">
+      <div class="copy">
+        <div id="overview">
+          <h2>Then, connect what you know.</h2>
+          <p>The rows become a knowledge graph of my background, where every line is a real relationship.</p>
+          <p class="key">Point at something to light up its links, choose it to open it, or drag to turn the graph.</p>
+        </div>
+        <!-- Filled from graph.json: a section with everything in it, on one page. -->
+        <article id="detail" tabindex="0" aria-label="Details" hidden></article>
+        <p id="back" hidden><button type="button" id="reset">Show the whole graph</button></p>
+      </div>
+      <ul id="nodes" aria-label="Background"></ul>
+    </section>
+
+    <section class="stage" id="learning">
+      <div class="copy">
+        <h2>Let it learn from the connections.</h2>
+        <p>Now a model can use what it knows: a question goes in, and an answer comes out.</p>
+        <div class="ask" data-kind="signal" role="group" aria-label="Ask a question">
+          <button type="button" data-answer="AI agents, search tools, and chatbots that query databases in plain language.">What do you build?</button>
+          <button type="button" data-answer="Computing science. My thesis, SynthSQL, tests how well language models write SQL.">What did you study?</button>
+          <button type="button" data-answer="Sourdough, chess, cooking and traveling.">What do you do for fun?</button>
+        </div>
+        <p class="answer" aria-live="polite">Choose a question to send it through the network.</p>
+      </div>
+    </section>
+
+    <section class="stage" id="safety">
+      <div class="copy">
+        <h2>And put a boundary around it.</h2>
+        <p>A useful system also knows what it shouldn’t do. The green boundary checks every request, shown in yellow, before it reaches the model.</p>
+        <div class="ask" role="group" aria-label="Test the boundary">
+          <button type="button" data-kind="allow" data-answer="Allowed. That’s public: agents, search tools and evaluation frameworks.">What have you built?</button>
+          <button type="button" data-kind="block" data-answer="Blocked. Client names are confidential.">Who are your clients?</button>
+          <button type="button" data-kind="block" data-answer="Blocked. Personal details stay private.">What’s your phone number?</button>
+        </div>
+        <p class="answer" aria-live="polite">Choose a request to test the boundary. The answers are scripted examples.</p>
+      </div>
+    </section>
+
+    <section id="practice">
+      <div class="copy">
+        <h2>How I make AI reliable</h2>
+        <ul class="practice">
+          <li><strong>Catch errors before deployment.</strong> I mentor developers on testing AI workflows and adding guardrails.</li>
+          <li><strong>Find the real cause.</strong> I designed an evaluation framework that shows whether an agent found the wrong information or misused the right information.</li>
+          <li><strong>Test before trusting.</strong> I design experiments that show how a system behaves before anyone relies on it.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="copy">
+        <h2>Selected work</h2>
+        <dl>
+          <dt>Research Radar</dt><dd>I built and deployed a team of AI agents that keeps up with the field for you. They search GitHub and research papers in parallel, then deliver a personalized briefing every day.<span class="keywords"><span>Multi-agent systems</span> <span>Agent orchestration</span> <span>Parallel search</span> <span>TypeScript</span> <span>Google Cloud Run</span> <span>Regression testing</span></span></dd>
+          <dt>Agent evaluation framework</dt><dd>A wrong answer doesn’t tell you what went wrong. I designed a framework that does: it shows whether an agent found the wrong information or misused the right information. I tested five ways for agents to search.<span class="keywords"><span>Agent evaluation</span> <span>Agentic search</span> <span>RAG</span> <span>Embedding search</span> <span>Graph search</span> <span>SQL</span> <span>Recall@10</span> <span>Synthetic data</span></span></dd>
+          <dt>Code review agent</dt><dd>A small change can break code several files away. I built an agent that traces those dependencies across files and shows reviewers what a change could affect.<span class="keywords"><span>AI agents</span> <span>Terminal tool use</span> <span>Embedding search</span> <span>Graph analysis</span> <span>Dependency tracing</span></span></dd>
+          <dt>Enterprise chatbots</dt><dd>I deployed chatbots that let people question a database in plain language, with no SQL. I didn’t take their accuracy on trust: I measured it on two public benchmarks, BIRD and Spider.<span class="keywords"><span>Text-to-SQL</span> <span>RAG</span> <span>Conversational AI</span> <span>LLM evaluation</span> <span>BIRD</span> <span>Spider</span></span></dd>
+          <dt>Clinical documentation</dt><dd>I built a pipeline that goes from a spoken appointment to structured treatment notes. It transcribes the conversation, then summarizes it.<span class="keywords"><span>Generative AI</span> <span>Speech transcription</span> <span>Summarization</span> <span>Structured notes</span> <span>Healthcare</span></span></dd>
+          <dt>Controller code in plain English</dt><dd>Industrial equipment runs on specialized controller code. I built a pipeline that explains it in plain English to the technicians who maintain the machines.<span class="keywords"><span>Code translation</span> <span>PLC code</span> <span>Plain-language explanations</span> <span>Industrial equipment</span></span></dd>
+        </dl>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="copy">
+        <h2>Experience</h2>
+        <dl class="dated">
+          <dt>Associate Machine Learning Scientist</dt><dd>Amii<span>Aug 2025 to present</span></dd>
+          <dt>Machine Learning Resident</dt><dd>Amii<span>Jan to Aug 2025</span></dd>
+          <dt>Teaching Assistant, Computing Science</dt><dd>University of Alberta<span>2023 to 2025</span></dd>
+          <dt>Research Assistant</dt><dd>University of Alberta<span>Jan to Aug 2023</span></dd>
+          <dt>Research Assistant</dt><dd>Shiraz University<span>Jun to Aug 2021</span></dd>
+        </dl>
+        <h3>Education</h3>
+        <dl class="dated">
+          <dt>MSc, Computing Science</dt><dd>University of Alberta<span>2025</span></dd>
+          <dt>BSc, Computer Engineering</dt><dd>Shiraz University<span>2018 to 2021</span></dd>
+        </dl>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="copy">
+        <h2>Building something that has to be safe? Let’s talk.</h2>
+        <p class="actions"><a class="action" href="https://www.linkedin.com/in/negin-khalifat/">Message me on LinkedIn</a><a class="action quiet" href="https://github.com/NeginKhalifat">See my code on GitHub</a></p>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

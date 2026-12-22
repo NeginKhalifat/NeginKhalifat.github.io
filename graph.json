@@ -1,0 +1,108 @@
+{
+  "me": {
+    "id": "me",
+    "label": "Me",
+    "title": "About me",
+    "text": "I’m a machine learning scientist in Edmonton, specializing in agentic systems and natural language processing. I build search tools for everything from SQL tables to financial reports."
+  },
+  "sections": [
+    {
+      "id": "work",
+      "label": "Work",
+      "title": "Work",
+      "text": "I went from research assistant to machine learning scientist, with most of that time at Amii.",
+      "items": [
+        { "id": "ml-scientist", "label": "ML Scientist", "title": "Associate Machine Learning Scientist", "meta": "Amii, Aug 2025 to present", "text": "I lead technical design for AI projects with product owners and client engineering teams. I also mentor software developers on testing AI workflows and adding guardrails.", "keywords": ["Technical design", "Agentic systems", "AI guardrails", "Testing AI workflows", "Mentoring"] },
+        { "id": "ml-resident", "label": "ML Resident", "title": "Machine Learning Resident", "meta": "Amii, Jan to Aug 2025", "text": "I prototyped generative AI applications, demonstrated them to clients, and explained the deployment risks to their engineering teams.", "keywords": ["Generative AI", "Prototyping", "LangChain", "Azure OpenAI", "Amazon Bedrock"] },
+        { "id": "teaching-assistant", "label": "Teaching Assistant", "title": "Teaching Assistant", "meta": "University of Alberta, 2023 to 2025", "text": "I supported undergraduate computing science courses over three terms." },
+        { "id": "research-assistant", "label": "Research Assistant", "title": "Research Assistant", "meta": "University of Alberta, Jan to Aug 2023, and Shiraz University, Jun to Aug 2021", "text": "At Alberta I worked on the NLP Workbench. At Shiraz I worked on detecting source code plagiarism." }
+      ]
+    },
+    {
+      "id": "education",
+      "label": "Education",
+      "title": "Education",
+      "text": "Two degrees in computing.",
+      "items": [
+        { "id": "msc", "label": "MSc", "title": "MSc, Computing Science", "meta": "University of Alberta, 2025", "text": "My thesis, SynthSQL, tests how accurately large language models translate questions into SQL." },
+        { "id": "bsc", "label": "BSc", "title": "BSc, Computer Engineering", "meta": "Shiraz University, 2018 to 2021", "text": "Where I started in computing, and in research." }
+      ]
+    },
+    {
+      "id": "research",
+      "label": "Research",
+      "title": "Research",
+      "text": "Research projects from my time at university.",
+      "items": [
+        { "id": "synthsql", "label": "SynthSQL", "title": "SynthSQL", "meta": "Master’s thesis, University of Alberta", "text": "It generates controlled benchmarks that isolate how joins, subqueries and window functions affect text-to-SQL accuracy. Each question is translated back into SQL to check that it kept its meaning.", "keywords": ["Text-to-SQL", "Synthetic data", "Benchmark generation", "LLM evaluation", "Llama 3.1 70B"] },
+        { "id": "nlp-workbench", "label": "NLP Workbench", "title": "NLP Workbench", "meta": "University of Alberta, 2023", "text": "A document analysis platform that lets financial analysts search, summarize and question reports without writing code.", "keywords": ["NLP", "BERT", "RoBERTa", "LangChain", "ChatGPT API", "Entity extraction", "Question answering", "Elasticsearch", "GPU optimization", "Python", "Flask", "Vue.js", "Docker"] },
+        { "id": "code-analysis", "label": "Code plagiarism", "title": "Source code plagiarism detection", "meta": "Shiraz University, 2021", "text": "Machine learning models that detect copied source code by comparing the structure of programs.", "keywords": ["Machine learning", "Abstract syntax trees", "Control-flow graphs", "Embeddings"] }
+      ]
+    },
+    {
+      "id": "projects",
+      "label": "Projects",
+      "title": "Projects",
+      "text": "AI systems I designed and built for real work, from patient appointments to industrial equipment.",
+      "link": { "text": "See selected work", "href": "#work" },
+      "items": [
+        { "id": "research-radar", "label": "Research Radar", "title": "Research Radar", "text": "I built and deployed a team of AI agents that keeps up with the field for you. They search GitHub and research papers in parallel, then deliver a personalized briefing every day.", "keywords": ["Multi-agent systems", "Agent orchestration", "Parallel search", "TypeScript", "Google Cloud Run", "Regression testing"] },
+        { "id": "agent-evaluation", "label": "Agent evaluation", "title": "Agent evaluation framework", "text": "A wrong answer doesn’t tell you what went wrong. I designed a framework that does: it shows whether an agent found the wrong information or misused the right information. I tested five ways for agents to search.", "keywords": ["Agent evaluation", "Agentic search", "RAG", "Embedding search", "Graph search", "SQL", "Recall@10", "Synthetic data"] },
+        { "id": "code-review-agent", "label": "Code review agent", "title": "Code review agent", "text": "A small change can break code several files away. I built an agent that traces those dependencies across files and shows reviewers what a change could affect.", "keywords": ["AI agents", "Terminal tool use", "Embedding search", "Graph analysis", "Dependency tracing"] },
+        { "id": "database-chatbots", "label": "Database chatbots", "title": "Enterprise chatbots", "text": "I deployed chatbots that let people question a database in plain language, with no SQL. I didn’t take their accuracy on trust: I measured it on two public benchmarks, BIRD and Spider.", "keywords": ["Text-to-SQL", "RAG", "Conversational AI", "LLM evaluation", "BIRD", "Spider"] },
+        { "id": "clinical-notes", "label": "Clinical notes", "title": "Clinical documentation", "text": "I built a pipeline that goes from a spoken appointment to structured treatment notes. It transcribes the conversation, then summarizes it.", "keywords": ["Generative AI", "Speech transcription", "Summarization", "Structured notes", "Healthcare"] },
+        { "id": "controller-code", "label": "Controller code", "title": "Controller code in plain English", "text": "Industrial equipment runs on specialized controller code. I built a pipeline that explains it in plain English to the technicians who maintain the machines.", "keywords": ["Code translation", "PLC code", "Plain-language explanations", "Industrial equipment"] }
+      ]
+    },
+    {
+      "id": "teaching",
+      "label": "Teaching",
+      "title": "Teaching",
+      "text": "From supporting undergraduates as a teaching assistant to mentoring working developers.",
+      "items": [
+        { "id": "genai-labs", "label": "Generative AI labs", "title": "Generative AI labs", "meta": "Amii", "text": "I created hands-on labs covering retrieval, fine-tuning, quantization and deployment of transformer models." },
+        { "id": "mentoring", "label": "Mentoring", "title": "Mentoring developers", "meta": "Amii", "text": "I help software developers test AI workflows and catch errors before deployment." }
+      ]
+    },
+    {
+      "id": "skills",
+      "label": "Skills",
+      "title": "Skills",
+      "text": "The tools I use to take an AI system from idea to production.",
+      "items": [
+        { "id": "agents", "label": "Agents", "title": "Agentic systems", "text": "LangChain, LangGraph, tool use, orchestration, coding agents, retrieval-augmented generation (RAG), text-to-SQL and LLM evaluation." },
+        { "id": "models", "label": "Models", "title": "Model development", "text": "PyTorch, TensorFlow, scikit-learn, Hugging Face, fine-tuning with LoRA and QLoRA, BERT, RoBERTa, Llama 3.1, and the OpenAI and Gemini APIs." },
+        { "id": "data-retrieval", "label": "Data and search", "title": "Data and retrieval", "text": "PostgreSQL, Elasticsearch, Azure AI Search, FAISS, and data cleaning and preprocessing." },
+        { "id": "cloud", "label": "Cloud", "title": "Cloud and MLOps", "text": "Google Cloud Run, Vertex AI, Azure OpenAI, Amazon Bedrock, SageMaker, Docker, Kubernetes, CI/CD and MLflow." },
+        { "id": "software", "label": "Software", "title": "Software development", "text": "Python, SQL, TypeScript, JavaScript, Java, FastAPI, Flask, Next.js, React, REST APIs and Git, with unit, integration and regression testing." }
+      ]
+    },
+    {
+      "id": "interests",
+      "label": "Interests",
+      "title": "Interests",
+      "text": "What I do away from work.",
+      "items": [
+        { "id": "sourdough", "label": "Sourdough", "title": "Sourdough", "photo": "sourdough.jpg", "photoAlt": "Sourdough bread" },
+        { "id": "traveling", "label": "Traveling", "title": "Traveling", "photo": "travel.jpg", "photoAlt": "A place I traveled to" },
+        { "id": "chess", "label": "Chess", "title": "Chess" },
+        { "id": "cooking", "label": "Cooking", "title": "Cooking" }
+      ]
+    }
+  ],
+  "links": [
+    ["ml-scientist", "research-radar"],
+    ["ml-scientist", "agent-evaluation"],
+    ["ml-scientist", "code-review-agent"],
+    ["ml-scientist", "controller-code"],
+    ["ml-scientist", "mentoring"],
+    ["ml-resident", "database-chatbots"],
+    ["ml-resident", "clinical-notes"],
+    ["teaching-assistant", "teaching"],
+    ["research-assistant", "nlp-workbench"],
+    ["research-assistant", "code-analysis"],
+    ["msc", "synthsql"],
+    ["agents", "research-radar"],
+    ["data-retrieval", "agent-evaluation"]
+  ]
+}
