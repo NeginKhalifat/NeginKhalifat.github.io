@@ -6,6 +6,7 @@ import { isLinked, NODES, TABLE, TABLES } from './graph.js'
 import { BOUNDARY, chaos, cluster, database, graph, network, system } from './shapes.js'
 
 const INK = new Color('#13294b'), SAFE = new Color('#007a4d'), CAUTION = new Color('#e8a200')
+const DUST = new Color('#7d90a6') // loose dots, before the facts are sorted
 
 // Same condition as the stacked layout in style.css.
 const stacked = matchMedia('(max-width: 800px) and (orientation: portrait)')
@@ -46,7 +47,7 @@ const pointVertex = /* glsl */ `${mask}
 ${effects}
   uniform vec3 uImpact; uniform float uRipple, uRippleOn, uRippleBad, uGlow;
   uniform vec2 uPointer;
-  uniform vec3 uInk, uSafe, uCaution;
+  uniform vec3 uInk, uSafe, uCaution, uDust;
   varying vec3 vColor;
   varying float vAlpha;
   // Each particle leaves at its own moment, so shapes assemble instead of cross-fading.
@@ -65,8 +66,8 @@ ${effects}
     // Yellow means one thing only: a request that has not passed the boundary yet.
     float unchecked = aStray * d;
     float onBoundary = smoothstep(1.98, 2.0, length(aP4)) * (1. - aStray) * d;
-    // Facts wear their section's color until the graph becomes a network.
-    vec3 fact = mix(uTint[int(aRow + .5)], uTint[int(aOwner.y + .5)], b);
+    // Loose facts are a quiet grey-blue. Sorting gives them their section's color, until the graph becomes a network.
+    vec3 fact = mix(uDust, mix(uTint[int(aRow + .5)], uTint[int(aOwner.y + .5)], b), a);
     vColor = mix(mix(mix(fact, uInk, c), uSafe, onBoundary), uCaution, unchecked);
 
     // Hovering a node keeps it and its links bright, and quiets the rest of the graph.
@@ -176,7 +177,7 @@ export function createScene(canvas, { getStage, getCopyRects, getBand, isHidden,
   geo.setAttribute('aOwner', new BufferAttribute(g2.owners, 2))
   const mat = new ShaderMaterial({
     vertexShader: pointVertex, fragmentShader: pointFragment, transparent: true, depthWrite: false,
-    uniforms: { ...shared, uPointer: { value: new Vector2(9, 9) }, uTouch: { value: 0 }, uImpact: { value: HIT }, uRipple: { value: 0 }, uRippleOn: { value: 0 }, uRippleBad: { value: 0 }, uGlow: { value: 0 }, uDist: { value: 8 }, uStage: { value: 0 }, uTime: { value: 0 }, uSize: { value: 1 }, uInk: { value: INK }, uSafe: { value: SAFE }, uCaution: { value: CAUTION } },
+    uniforms: { ...shared, uPointer: { value: new Vector2(9, 9) }, uTouch: { value: 0 }, uImpact: { value: HIT }, uRipple: { value: 0 }, uRippleOn: { value: 0 }, uRippleBad: { value: 0 }, uGlow: { value: 0 }, uDist: { value: 8 }, uStage: { value: 0 }, uTime: { value: 0 }, uSize: { value: 1 }, uInk: { value: INK }, uSafe: { value: SAFE }, uCaution: { value: CAUTION }, uDust: { value: DUST } },
   })
   const points = new Points(geo, mat)
   points.frustumCulled = false

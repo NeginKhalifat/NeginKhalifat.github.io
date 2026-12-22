@@ -161,7 +161,7 @@ html:not(.webgl) .key { display: none; }
 #nodes button:is(.hot, :hover, [aria-pressed='true']) { background: var(--tone); color: #fff; }
 .webgl #nodes li { position: fixed; left: 0; top: 0; z-index: 2; visibility: hidden; }
 /* The same labels as loose scraps, then as table rows. */
-#nodes.loose button { color: var(--tone); border-color: transparent; background: rgb(227 234 237 / .88); padding: .25rem .5rem .15rem; }
+#nodes.loose button { color: var(--slate); border-color: transparent; background: rgb(227 234 237 / .88); padding: .25rem .5rem .15rem; }
 #nodes.loose button.hot, #nodes.loose button:hover { background: var(--tone); color: #fff; }
 #nodes.rows button { display: block; overflow: hidden; text-align: left; border: 0; border-radius: 0; background: none; padding: 0; line-height: 1; }
 #nodes.rows button:not(.item) { background: var(--tone); color: #fff; padding-left: .6em; }
@@ -171,7 +171,7 @@ html:not(.webgl) .key { display: none; }
 @media (hover: none) {
   #nodes.rows button.item:not(.hot):hover { color: var(--ink); }
   #nodes.rows button:not(.item, .hot):hover { background: var(--tone); }
-  #nodes.loose button:not(.hot):hover { background: rgb(227 234 237 / .88); color: var(--tone); }
+  #nodes.loose button:not(.hot):hover { background: rgb(227 234 237 / .88); color: var(--slate); }
 }
 html:not(.webgl) #nodes { display: flex; flex-wrap: wrap; gap: .75rem; max-width: 31rem; margin-top: 1.5rem; }
 html:not(.webgl) #scene { display: none; }

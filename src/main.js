@@ -208,6 +208,77 @@ const isShown = (el) => !storyCopies.includes(el) || el.classList.contains('acti
 function goTo(i) {
   scrollTo({ top: stages[i].getBoundingClientRect().top + scrollY + 2, behavior: reducedMotion ? 'auto' : 'smooth' })
 }
+// One scroll moves one step, however fast it is: wheel, trackpad, keys or finger.
+// Past the story, the page scrolls normally.
+const practice = $('#practice'), last = stages.length - 1
+// Where a scroll in this direction leads: a step, the section after the story, or null to scroll normally.
+function stepFrom(direction) {
+  if (!scene) return null
+  const after = practice.getBoundingClientRect().top, end = stages[last].getBoundingClientRect()
+  if (after < 60 || (direction > 0 && after < 70)) return null // reading the rest of the page
+  if (active < last || (direction < 0 && end.top > -8)) return active + direction < 0 ? null : active + direction
+  if (direction < 0) return last
+  return end.bottom > innerHeight + 8 && end.top > -8 ? null : last + 1 // taller than the window: read it first
+}
+function stepBy(direction) {
+  const to = stepFrom(direction)
+  if (to === null) return false
+  if (to > last) practice.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' })
+  else goTo(to)
+  return true
+}
+
+const canScroll = (el) => el && el.scrollHeight > el.clientHeight + 1
+const wheel = { until: 0, last: 0, peak: 0, low: 0, way: 0 }
+addEventListener('wheel', (e) => {
+  if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || !e.deltaY) return // zooming, or sideways
+  if (canScroll(e.target.closest?.('#detail, #answer'))) return
+  const now = performance.now(), way = Math.sign(e.deltaY), size = Math.abs(e.deltaY) * (e.deltaMode ? 30 : 1)
+  const paused = now - wheel.last > 160
+  wheel.last = now
+  if (now < wheel.until) {
+    // Still gliding to a step: swallow the rest of this scroll.
+    wheel.peak = Math.max(wheel.peak, size)
+    wheel.low = size
+    return e.preventDefault()
+  }
+  // A trackpad keeps sending ever smaller movements after the fingers lift. Only a pause, a change of
+  // direction, or a movement that picks up again counts as a new scroll.
+  const fresh = paused || way !== wheel.way || size >= wheel.peak * 0.8 || (size > 12 && size > wheel.low * 1.8)
+  wheel.low = Math.min(wheel.low, size)
+  if (!fresh) { if (practice.getBoundingClientRect().top >= 60) e.preventDefault(); return }
+  if (!stepBy(way)) { wheel.peak = 0; return }
+  e.preventDefault()
+  Object.assign(wheel, { until: now + 750, peak: size, low: size, way })
+}, { passive: false })
+
+// Scroll snapping alone lets a hard swipe fly past a step, so a swipe is counted here instead.
+let swipe = null
+addEventListener('touchstart', (e) => {
+  const { clientX: x, clientY: y } = e.touches[0]
+  swipe = e.touches.length > 1 || e.target.closest('input') || canScroll(e.target.closest('#detail, #answer')) ? null : { x, y, steps: null, done: false }
+}, { passive: true })
+addEventListener('touchmove', (e) => {
+  if (!swipe || e.touches.length > 1) return
+  const dx = e.touches[0].clientX - swipe.x, dy = e.touches[0].clientY - swipe.y, way = dy < 0 ? 1 : -1
+  swipe.steps ??= Math.abs(dy) > Math.abs(dx) && stepFrom(way) !== null // sideways turns the scene
+  if (!swipe.steps) return
+  if (e.cancelable) e.preventDefault()
+  if (swipe.done || Math.abs(dy) < 30 || performance.now() < wheel.until) return
+  swipe.done = true
+  if (stepBy(way)) wheel.until = performance.now() + 500
+}, { passive: false })
+
+addEventListener('keydown', (e) => {
+  const way = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1, ' ': e.shiftKey ? -1 : 1 }[e.key]
+  if (!way || e.altKey || e.ctrlKey || e.metaKey || e.target.closest('input, #detail, #answer')) return
+  if (e.key === ' ' && e.target.closest('button, a, summary')) return
+  if (performance.now() < wheel.until) return e.preventDefault()
+  if (!stepBy(way)) return
+  e.preventDefault()
+  wheel.until = performance.now() + 500
+})
+
 // Pinned text cannot scroll itself into view, so bring its step up when the keyboard reaches it.
 storyCopies.forEach((copy, i) => copy.addEventListener('focusin', () => { if (scene && i !== active) goTo(i) }))
 
