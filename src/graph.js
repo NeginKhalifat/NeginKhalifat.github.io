@@ -41,6 +41,8 @@ for (const [a, b] of data.links || []) {
 // The same facts appear in the first three pictures. at[0]: loose among the dots, at[1]: a table
 // row (or a table's header, for a section), at[2]: its place in the graph.
 const facts = Object.values(NODES)
+// Every point takes its section's color.
+for (const node of facts) node.color = NODES[node.section]?.color || '#13294b'
 facts.forEach((node, i) => {
   const r = Math.sqrt((i + 0.5) / facts.length), a = i * 2.4 // evenly scattered, in no order
   node.at = [[Math.cos(a) * r * 1.9, Math.sin(a) * r * 1.65, Math.sin(i * 5) * 0.5], null, node.pos]

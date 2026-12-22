@@ -8,6 +8,7 @@
   "sections": [
     {
       "id": "work",
+      "color": "#2360c9",
       "label": "Work",
       "title": "Work",
       "text": "I went from research assistant to machine learning scientist, with most of that time at Amii.",
@@ -20,6 +21,7 @@
     },
     {
       "id": "education",
+      "color": "#7b3fc0",
       "label": "Education",
       "title": "Education",
       "text": "Two degrees in computing.",
@@ -30,6 +32,7 @@
     },
     {
       "id": "research",
+      "color": "#0a6f8a",
       "label": "Research",
       "title": "Research",
       "text": "Research projects from my time at university.",
@@ -41,6 +44,7 @@
     },
     {
       "id": "projects",
+      "color": "#bf3418",
       "label": "Projects",
       "title": "Projects",
       "text": "AI systems I designed and built for real work, from patient appointments to industrial equipment.",
@@ -56,6 +60,7 @@
     },
     {
       "id": "teaching",
+      "color": "#a3267f",
       "label": "Teaching",
       "title": "Teaching",
       "text": "From supporting undergraduates as a teaching assistant to mentoring working developers.",
@@ -66,6 +71,7 @@
     },
     {
       "id": "skills",
+      "color": "#8a5200",
       "label": "Skills",
       "title": "Skills",
       "text": "The tools I use to take an AI system from idea to production.",
@@ -79,11 +85,12 @@
     },
     {
       "id": "interests",
+      "color": "#c02a58",
       "label": "Interests",
       "title": "Interests",
       "text": "What I do away from work.",
       "items": [
-        { "id": "sourdough", "label": "Sourdough", "title": "Sourdough", "photo": "sourdough.jpg", "photoAlt": "Sourdough bread" },
+        { "id": "sourdough", "label": "Sourdough", "title": "Sourdough", "photo": "sourdough.jpg", "photoAlt": "A sourdough loaf cut in half, showing its open, airy crumb" },
         { "id": "traveling", "label": "Traveling", "title": "Traveling", "photo": "travel.jpg", "photoAlt": "A place I traveled to" },
         { "id": "chess", "label": "Chess", "title": "Chess" },
         { "id": "cooking", "label": "Cooking", "title": "Cooking" }

@@ -23,7 +23,9 @@ function getStage() {
 // The story's text is pinned beside the scene, one step at a time. The last step unpins and
 // scrolls away with the page.
 const portrait = matchMedia('(max-width: 800px) and (orientation: portrait)')
-const HEADER = 90, MARGIN = 48, PHONE_HEADER = 60, PHONE_MARGIN = 24
+const MARGIN = 48, PHONE_HEADER = 60, PHONE_MARGIN = 24, BAR = 64
+const short = matchMedia('(max-height: 520px)'), HEADER = short.matches ? 90 : 104
+const steps = [...document.querySelectorAll('#steps li a')], menuLinks = [...document.querySelectorAll('#links a')]
 const band = { top: PHONE_HEADER, bottom: 300 } // free space above the text on a phone
 let hiddenAt = Infinity
 const GRAPH = 2 // the step that shows the knowledge graph
@@ -31,16 +33,18 @@ let active = 0
 function placeText() {
   active = getStage()
   document.documentElement.classList.toggle('intro', active === 0) // the headline is the name, so the header does not repeat it
+  // Leave room for the step bar at the bottom. The first screen has its own button instead.
   stages.forEach((section, i) => {
-    const copy = storyCopies[i], h = copy.offsetHeight
-    const y = portrait.matches ? Math.max(PHONE_HEADER, innerHeight - h - PHONE_MARGIN) : Math.max(HEADER, (innerHeight - h) / 2)
+    const copy = storyCopies[i], h = copy.offsetHeight, bar = i && !short.matches ? BAR : 0
+    const y = portrait.matches ? Math.max(PHONE_HEADER, innerHeight - h - Math.max(PHONE_MARGIN, bar + 14)) : Math.max(HEADER, (innerHeight - bar - h) / 2)
     if (i === active) band.bottom = y - (i === GRAPH ? 34 : 10) // the graph's lowest labels hang below it
     copy.style.transform = `translateY(${Math.round(y)}px)`
     copy.classList.toggle('active', i === active)
     if (i < stages.length - 1) return
     copy.classList.toggle('released', section.getBoundingClientRect().top <= 0)
-    section.style.minHeight = `max(100svh, ${Math.round(y + h + (portrait.matches ? PHONE_MARGIN : MARGIN))}px)`
+    section.style.minHeight = `max(100svh, ${Math.round(y + h + Math.max(portrait.matches ? PHONE_MARGIN : MARGIN, bar))}px)`
   })
+  showPlace()
   // On a phone, the rest of the page is for reading: the picture steps aside once the story ends.
   const reading = portrait.matches && stages.at(-1).getBoundingClientRect().bottom < innerHeight * 0.8
   if (reading !== document.documentElement.classList.contains('reading')) {
@@ -49,15 +53,58 @@ function placeText() {
   }
 }
 
+// Tell the visitor where they are: the current step, what Next leads to, and the current menu entry.
+let place = '', freeUntil = 0
+// A link to a section after the story must not be caught by the steps it passes on the way.
+addEventListener('click', (e) => {
+  const link = e.target.closest?.('a[href^="#"]')
+  if (!link || stages.includes($(link.hash))) return
+  freeUntil = performance.now() + 1500
+  document.documentElement.classList.remove('story')
+})
+function showPlace() {
+  const past = stages.at(-1).getBoundingClientRect().top < -60
+  // The last section may be too short to reach the top, so the end of the page counts as being there.
+  const atEnd = scrollY + innerHeight > document.documentElement.scrollHeight - 4
+  const here = atEnd ? menuLinks.at(-1) : menuLinks.findLast((a) => $(a.hash).getBoundingClientRect().top < innerHeight * 0.4)
+  // Steps hold the scroll one at a time; the rest of the page scrolls freely.
+  document.documentElement.classList.toggle('story', performance.now() > freeUntil && stages.at(-1).getBoundingClientRect().top > -innerHeight * 0.5)
+  const now = `${active} ${past} ${here?.hash}`
+  if (now === place) return
+  place = now
+  $('#steps').hidden = !active || past
+  steps.forEach((a, i) => { if (i + 1 === active) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current') })
+  const following = steps[active] // steps[0] is step 1, so this is the one after the current step
+  $('#next').href = following ? following.hash : '#practice'
+  $('#next').setAttribute('aria-label', following ? `Next step: ${following.textContent}` : 'Next: how I make AI reliable')
+  for (const a of menuLinks) { if (a === here) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current') }
+}
+steps[1].onclick = () => select(null) // back to the whole graph if a section is open
+
+function openMenu(open) {
+  $('#links').classList.toggle('open', open)
+  $('#menu').setAttribute('aria-expanded', open)
+  $('#menu').textContent = open ? 'Close' : 'Menu'
+}
+$('#menu').onclick = () => openMenu(!$('#links').classList.contains('open'))
+$('#links').onclick = () => openMenu(false)
+addEventListener('pointerdown', (e) => { if (!e.target.closest('header')) openMenu(false) })
+addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape' || !$('#links').classList.contains('open')) return
+  openMenu(false)
+  $('#menu').focus()
+})
+
 // One labelled button per point in the graph, in reading order: each section, then its items.
 const buttons = Object.values(NODES).map((node) => {
   const li = document.createElement('li'), b = document.createElement('button')
   b.type = 'button'
   b.textContent = node.label
   b.dataset.node = node.id
+  b.style.setProperty('--tone', node.color)
   if (node.level === 2) b.className = 'item'
   b.onclick = () => (active === GRAPH || !scene ? select(selected === node.id ? null : node.id) : openInGraph(node.id))
-  b.onpointerenter = () => scene?.hover(node.id)
+  b.onpointerenter = (e) => { if (e.pointerType === 'mouse') scene?.hover(node.id) } // a finger only taps
   b.onfocus = () => { if (b.matches(':focus-visible')) scene?.hover(node.id) }
   b.onpointerleave = b.onblur = () => scene?.hover(null)
   li.append(b)
@@ -65,6 +112,8 @@ const buttons = Object.values(NODES).map((node) => {
   return { node, li, b }
 })
 const buttonFor = (id) => buttons.find((x) => x.node.id === id).b
+
+for (const node of Object.values(NODES)) if (node.level === 1) document.documentElement.style.setProperty(`--${node.id}`, node.color)
 
 function element(tag, props) { return Object.assign(document.createElement(tag), props) }
 
@@ -94,6 +143,7 @@ function showDetail(node) {
   const detail = $('#detail'), top = NODES[node.section] || node
   if (page !== top.id) {
     page = top.id
+    detail.style.setProperty('--tone', top.color)
     const items = Object.values(NODES).filter((x) => x.level === 2 && x.section === top.id).map((item) => {
       const li = element('li')
       li.dataset.item = item.id
@@ -178,7 +228,11 @@ async function askGraph(question) {
   out.replaceChildren(said)
   if (sources.length) {
     const from = element('p', { className: 'sources', textContent: sources.length > 1 ? 'Found in: ' : 'Open in the graph: ' })
-    for (const id of sources) from.append(element('button', { type: 'button', textContent: NODES[id].label, onclick: () => (scene ? openInGraph(id) : select(id)) }), ' ')
+    for (const id of sources) {
+      const open = element('button', { type: 'button', textContent: NODES[id].label, onclick: () => (scene ? openInGraph(id) : select(id)) })
+      open.style.setProperty('--tone', NODES[id].color)
+      from.append(open, ' ')
+    }
     out.append(from)
   }
   out.scrollTop = 0

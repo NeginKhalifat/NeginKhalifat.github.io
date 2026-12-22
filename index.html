@@ -27,10 +27,15 @@
 
   <header>
     <a href="#top">Negin Khalifat</a>
-    <nav aria-label="Main"><a href="#connections">Background</a><a href="#safety">Safety</a><a href="#work">Work</a><a href="#contact">Contact</a></nav>
+    <button type="button" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+    <nav id="links" aria-label="Main"><a href="#connections">Graph</a><a href="#learning">Ask me</a><a href="#practice">Reliability</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
   </header>
 
   <div id="tags" aria-hidden="true"></div>
+  <nav id="steps" aria-label="Steps" hidden>
+    <ol><li><a href="#structure">1 Sort</a></li><li><a href="#connections">2 Connect</a></li><li><a href="#learning">3 Ask</a></li><li><a href="#safety">4 Safe</a></li></ol>
+    <a class="action" id="next" href="#connections">Next</a>
+  </nav>
 
   <main id="main">
     <section class="stage" id="top">
@@ -40,15 +45,15 @@
           <img src="./negin.jpg" alt="Portrait of Negin Khalifat" width="480" height="480">
         </div>
         <p class="lead">I build AI products that are safe to rely on. I’m a machine learning scientist at Amii.</p>
-        <p class="key">Get to know me by building a knowledge graph. These dots are scattered facts about me. In four steps, they become something you can ask questions.</p>
-        <p class="start"><a class="action" href="#structure">Start building</a></p>
+        <p class="key">These dots are scattered facts about me. Let’s build them into a knowledge graph, then into something you can question and trust. My own work took the same path.</p>
+        <p class="start"><a class="action" href="#structure">Start the journey</a></p>
       </div>
     </section>
 
     <section class="stage" id="structure">
       <div class="copy">
         <h2>1. Sort the facts</h2>
-        <p>Every knowledge graph starts with clean data. Each row here is one fact about me: a job, a degree, or something I built.</p>
+        <p>My research started with structure: spotting copied code by comparing how programs are built. So we start there too. Each row is one fact about me.</p>
         <p class="key"><span class="mouse">Point at a row to see what it links to, or choose it to read more.</span><span class="touch">Tap a row to read more.</span></p>
       </div>
     </section>
@@ -57,12 +62,12 @@
       <div class="copy">
         <div id="overview">
           <h2>2. Connect them</h2>
-          <p>Tables keep facts apart. A knowledge graph joins them, so you can see which job led to which project.</p>
+          <p>Facts mean more once they’re linked. Next, I worked on a tool for searching whole reports. Follow the lines to see how my own facts connect.</p>
           <p class="key"><span class="mouse">Choose a point to read about it, or drag to turn the graph.</span><span class="touch">Tap a point to read about it. Swipe sideways to turn the graph.</span></p>
         </div>
         <!-- Filled from graph.json: a section with everything in it, on one page. -->
         <article id="detail" tabindex="0" aria-label="Details" hidden></article>
-        <p id="back" hidden><button type="button" id="reset">Show the whole graph</button></p>
+        <p id="back" hidden><button type="button" id="reset">Back to the graph</button></p>
       </div>
       <ul id="nodes" aria-label="Background"></ul>
     </section>
@@ -70,7 +75,7 @@
     <section class="stage" id="learning">
       <div class="copy">
         <h2>3. Ask it a question</h2>
-        <p>Now the graph can answer for me. It only uses the facts you just saw, so it never makes anything up.</p>
+        <p>Linked facts can answer questions. Testing how well AI does that became my master’s thesis. This graph answers only from what you just saw.</p>
         <form id="question">
           <label for="q" class="hidden">Your question about me</label>
           <input id="q" type="text" maxlength="120" autocomplete="off" placeholder="Ask about my work">
@@ -88,7 +93,7 @@
     <section class="stage" id="safety">
       <div class="copy">
         <h2>4. Make it safe</h2>
-        <p>A good system also knows what it shouldn’t answer. Every request, in yellow, has to pass the green boundary before it reaches the model.</p>
+        <p>A good system also knows what not to answer, and that’s my work now. Each request, in yellow, has to pass the green boundary to reach the model.</p>
         <div class="ask" role="group" aria-label="Test the boundary">
           <button type="button" data-kind="allow" data-answer="Allowed. That’s public: agents, search tools and evaluation frameworks.">What have you built?</button>
           <button type="button" data-kind="block" data-answer="Blocked. Client names are confidential.">Who are your clients?</button>
@@ -101,6 +106,7 @@
     <section id="practice">
       <div class="copy">
         <h2>How I make AI reliable</h2>
+        <p>The four steps end where my work is today: AI that people can trust.</p>
         <ul class="practice">
           <li><strong>Catch errors before deployment.</strong> I mentor developers on testing AI workflows and adding guardrails.</li>
           <li><strong>Find the real cause.</strong> I designed an evaluation framework that shows whether an agent found the wrong information or misused the right information.</li>
@@ -112,6 +118,7 @@
     <section id="work">
       <div class="copy">
         <h2>Selected work</h2>
+        <p>What I’ve built along the way.</p>
         <dl>
           <dt>Research Radar</dt><dd>I built and deployed a team of AI agents that keeps up with the field for you. They search GitHub and research papers in parallel, then deliver a personalized briefing every day.<span class="keywords"><span>Multi-agent systems</span> <span>Agent orchestration</span> <span>Parallel search</span> <span>TypeScript</span> <span>Google Cloud Run</span> <span>Regression testing</span></span></dd>
           <dt>Agent evaluation framework</dt><dd>A wrong answer doesn’t tell you what went wrong. I designed a framework that does: it shows whether an agent found the wrong information or misused the right information. I tested five ways for agents to search.<span class="keywords"><span>Agent evaluation</span> <span>Agentic search</span> <span>RAG</span> <span>Embedding search</span> <span>Graph search</span> <span>SQL</span> <span>Recall@10</span> <span>Synthetic data</span></span></dd>
@@ -126,6 +133,7 @@
     <section id="experience">
       <div class="copy">
         <h2>Experience</h2>
+        <p>The same journey by date, latest first.</p>
         <dl class="dated">
           <dt>Associate Machine Learning Scientist</dt><dd>Amii<span>Aug 2025 to present</span></dd>
           <dt>Machine Learning Resident</dt><dd>Amii<span>Jan to Aug 2025</span></dd>
@@ -143,7 +151,7 @@
 
     <section id="contact">
       <div class="copy">
-        <h2>Building something that has to be safe? Let’s talk.</h2>
+        <h2>That’s my journey so far. Let’s talk about yours.</h2>
         <p class="actions"><a class="action" href="https://www.linkedin.com/in/negin-khalifat/">Message me on LinkedIn</a><a class="action quiet" href="https://github.com/NeginKhalifat">See my code on GitHub</a></p>
       </div>
     </section>

@@ -34,6 +34,7 @@ const mask = /* glsl */ `
 // uWave: how far a question has travelled through the network, left to right.
 const effects = /* glsl */ `
   uniform float uHover, uWave, uWaveOn, uLit[${Object.keys(NODES).length}];
+  uniform vec3 uTint[${Object.keys(NODES).length}]; // each graph node's section color
   float wave(float x) { float d = (x - uWave) / .38; return exp(-d * d) * uWaveOn; }`
 
 const pointVertex = /* glsl */ `${mask}
@@ -64,9 +65,11 @@ ${effects}
     // Yellow means one thing only: a request that has not passed the boundary yet.
     float unchecked = aStray * d;
     float onBoundary = smoothstep(1.98, 2.0, length(aP4)) * (1. - aStray) * d;
-    vColor = mix(mix(uInk, uSafe, onBoundary), uCaution, unchecked);
+    // Facts wear their section's color until the graph becomes a network.
+    vec3 fact = mix(uTint[int(aRow + .5)], uTint[int(aOwner.y + .5)], b);
+    vColor = mix(mix(mix(fact, uInk, c), uSafe, onBoundary), uCaution, unchecked);
 
-    // Hovering a node lights it and its links, and quiets the rest of the graph.
+    // Hovering a node keeps it and its links bright, and quiets the rest of the graph.
     float la = uLit[int(aOwner.x + .5)], lb = uLit[int(aOwner.y + .5)];
     float isHub = 1. - step(.5, abs(aOwner.x - aOwner.y));
     float lit = mix(step(1.5, max(la, lb)), step(1.5, la), isHub);
@@ -76,7 +79,6 @@ ${effects}
     lit = mix(lit, step(1.5, row), inTables);
     shown = mix(shown, step(.5, row), inTables);
     float hover = uHover * max(inTables, b * (1. - c));
-    vColor = mix(vColor, uSafe, lit * hover);
 
     // A question crossing the network, a request meeting the boundary, the model answering.
     float inNetwork = c * (1. - d) * wave(p.x);
@@ -111,15 +113,16 @@ const pointFragment = /* glsl */ `
 const lineVertex = /* glsl */ `${mask}${effects}
   attribute vec2 aEnds; varying float vBright;
   attribute float aT, aPhase; varying float vT, vPhase, vClear;
-  void main() { vT = aT; vPhase = aPhase; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); vClear = keepClear(gl_Position);
+  uniform vec3 uSafe; varying vec3 vTint;
+  void main() { vTint = aEnds.y < 0. ? uSafe : uTint[int(aEnds.y + .5)]; vT = aT; vPhase = aPhase; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); vClear = keepClear(gl_Position);
     float lit = aEnds.x < 0. ? 0. : step(1.5, max(uLit[int(aEnds.x + .5)], uLit[int(aEnds.y + .5)])) * uHover;
     vBright = max(lit, wave(position.x)); }`
 const lineFragment = /* glsl */ `
-  uniform vec3 uColor, uSafe; uniform float uOpacity, uTime, uPulse; varying float vT, vPhase, vClear, vBright;
+  uniform vec3 uColor; varying vec3 vTint; uniform float uOpacity, uTime, uPulse; varying float vT, vPhase, vClear, vBright;
   void main() {
     float d = abs(fract(uTime * .22 + vPhase) * 1.4 - .2 - vT);
     float alpha = max(.2 + uPulse * .8 * (1. - smoothstep(0., .12, d)), vBright);
-    gl_FragColor = vec4(mix(uColor, uSafe, vBright), vClear * uOpacity * alpha);
+    gl_FragColor = vec4(mix(uColor, vTint, vBright), vClear * uOpacity * alpha);
     #include <colorspace_fragment>
   }`
 
@@ -162,7 +165,7 @@ export function createScene(canvas, { getStage, getCopyRects, getBand, isHidden,
   const n = innerWidth < 800 ? 5000 : 10000
   const seed = new Float32Array(n), stray = new Float32Array(n)
   for (let i = 0; i < n; i++) { seed[i] = (i * 0.61803398875) % 1; stray[i] = i % 67 === 0 ? 1 : 0 }
-  const shared = { uCopy: { value: Array.from({ length: COPIES }, () => new Vector4(9, 9, 0, 0)) }, uShown: { value: Array(COPIES).fill(0) }, uHover: { value: 0 }, uLit: { value: ids.map(() => 0) }, uWave: { value: -9 }, uWaveOn: { value: 0 } }
+  const shared = { uCopy: { value: Array.from({ length: COPIES }, () => new Vector4(9, 9, 0, 0)) }, uShown: { value: Array(COPIES).fill(0) }, uHover: { value: 0 }, uLit: { value: ids.map(() => 0) }, uTint: { value: ids.map((id) => new Color(NODES[id].color)) }, uWave: { value: -9 }, uWaveOn: { value: 0 } }
   const g1 = database(n), g2 = graph(n), g3 = network(n), g4 = system(n, stray)
   const geo = new BufferGeometry()
   const sets = { position: chaos(n), aP1: g1.points, aP2: g2.points, aP3: g3.points, aP4: g4.points }

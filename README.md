@@ -17,4 +17,8 @@ Push to `main` in a public GitHub repository, then set Settings > Pages > Source
 
 `public/negin.jpg` is the portrait beside the name: a square, shown as a circle.
 
-Add `sourdough.jpg` and `travel.jpg` to `public/`. Each appears in the graph under Interests once its file exists.
+`public/sourdough.jpg` appears in the graph under Interests. Add `public/travel.jpg` and it appears there too.
+
+## Colors
+
+Each section in `graph.json` has a `color`. Its points, labels, table and text all follow it. Green and yellow are kept for the safety step.
